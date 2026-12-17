@@ -1,0 +1,23 @@
+# Raw data, secrets, local venv & personal working notes
+data/raw/*.csv
+data/raw/*.zip
+.env
+.venv/
+__pycache__/
+*.pyc
+*.log
+.pytest_cache/
+_T2_Private_Study_Notes/
+
+# AI / IDE local folders
+.gemini/
+.claude/
+.cursor/
+.vscode/
+
+# Power BI binary backups & local user settings (keep .pbip + TMDL!)
+*.pbix
+powerbi/**/.pbi/localSettings.json
+powerbi/**/cache.abf
+.DS_Store
+Thumbs.db

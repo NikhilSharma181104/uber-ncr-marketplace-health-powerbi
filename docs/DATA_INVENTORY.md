@@ -1,0 +1,7 @@
+# Data Inventory
+
+| Source | Format | Structure | Grain | Key | Refresh | PII? | Quality Notes | Why This Format? |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `data/raw/ncr_ride_bookings.csv` | CSV (24.35 MB) | Structured | 1 row per booking attempt (`150,000` rows) | `Booking ID` (surrogate `booking_sk` in Postgres) | Static 2024 snapshot (incremental refresh partitions configured in Power BI) | Pseudonymous IDs (`Customer ID` masked as `CID...`; zero names, phones, or emails) | Literal `"null"` strings across 13 columns; literal quote wrappers on `Booking ID` & `Customer ID`; conditional nulls on `48,000` non-started & `57,000` non-completed rides | Raw marketplace export kept read-only; ingested into PostgreSQL & Power Query M |
+| `data/processed/dim_zone_manager.csv` | CSV (176 rows) | Structured | 1 row per `pickup_location` | `pickup_location` | Derived governance lookup | Synthetic demo manager emails only (non-personal) | Deterministically maps all `176` NCR pickup zones into 3 operational regions for Dynamic RLS | Separates governance/RLS mapping from raw telemetry |
+| `data/processed/api_ncr_sla_policy.json` | JSON | Semi-structured | 1 rule per `vehicle_type` (`7` tiers) | `vehicle_type` | Static policy feed (JSON connector) | None | Nested JSON (`sla_rules` array) defining Target VTAT SLA (min), base fare (INR), and surge cap multiplier | Exercises Power Query semi-structured JSON parsing & relational enrichment |

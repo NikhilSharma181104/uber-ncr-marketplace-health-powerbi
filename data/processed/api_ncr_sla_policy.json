@@ -1,0 +1,55 @@
+{
+  "policy_version": "2024.Q2",
+  "currency": "INR",
+  "sla_rules": [
+    {
+      "vehicle_type": "eBike",
+      "vehicle_tier": "Two-Wheeler EV",
+      "target_vtat_min": 6.0,
+      "base_fare_inr": 25,
+      "surge_cap_mult": 1.8
+    },
+    {
+      "vehicle_type": "Bike",
+      "vehicle_tier": "Two-Wheeler",
+      "target_vtat_min": 6.0,
+      "base_fare_inr": 25,
+      "surge_cap_mult": 1.8
+    },
+    {
+      "vehicle_type": "Auto",
+      "vehicle_tier": "Three-Wheeler",
+      "target_vtat_min": 7.5,
+      "base_fare_inr": 35,
+      "surge_cap_mult": 1.6
+    },
+    {
+      "vehicle_type": "Go Mini",
+      "vehicle_tier": "Economy Cab",
+      "target_vtat_min": 8.5,
+      "base_fare_inr": 60,
+      "surge_cap_mult": 2.0
+    },
+    {
+      "vehicle_type": "Go Sedan",
+      "vehicle_tier": "Compact Sedan",
+      "target_vtat_min": 8.5,
+      "base_fare_inr": 75,
+      "surge_cap_mult": 2.0
+    },
+    {
+      "vehicle_type": "Premier Sedan",
+      "vehicle_tier": "Comfort Sedan",
+      "target_vtat_min": 9.5,
+      "base_fare_inr": 110,
+      "surge_cap_mult": 2.2
+    },
+    {
+      "vehicle_type": "Uber XL",
+      "vehicle_tier": "SUV / XL",
+      "target_vtat_min": 11.0,
+      "base_fare_inr": 160,
+      "surge_cap_mult": 2.5
+    }
+  ]
+}

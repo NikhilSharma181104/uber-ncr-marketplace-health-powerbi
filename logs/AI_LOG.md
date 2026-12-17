@@ -1,0 +1,7 @@
+# AI Verification & Error Ledger
+
+| Date | Task | Prompt / Action Summary | What I Verified & How | Error? (fan-out / wrong denominator / NULL handling / silent filter / made-up column / statistics misread / other) | Fix |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 2026-12-18 | Debug local Python & `psqlODBC` driver configuration | Asked AI to troubleshoot Power BI rejecting `.venv\Scripts` and initial `odbcad32` DSN failure | Verified live in Power BI Desktop Options, DAX Studio `3.6.2`, `odbcad32.exe`, and Report Builder | Other (Power BI requires full Python root; ANSI driver selected instead of Unicode) | Pointed Power BI to system Python + switched DSN to `PostgreSQL Unicode(x64)` |
+| 2026-12-18 | Review PostgreSQL Dimensional Mart DDL & `fact_bookings` casts | Used AI to sanity-check `NULLIF` casts and foreign-key ordering across `raw` and `analytics` schemas | Verified locally via `psql`: `COPY 150000`, `COPY 176`, `INSERT 0 150000`, `SELECT 7587` with `0` FK errors | None | — |
+| 2026-12-18 | Debug `pytest` execution & baseline reconciliation SQL | Fixed running `python tests/test_data_quality.py` directly (which exits silently) and verified status/region tie-outs | Executed `.\.venv\Scripts\pytest -v` (`2 passed`) and ran `GROUP BY` queries in `psql` (`93,000` Completed = `₹47,260,574.00`; `176` zones = `150,000` bookings) | Other (invoked test file with `python` instead of `pytest`) | Run via `.\.venv\Scripts\pytest -v` and document baselines in `docs/QUALITY_REPORT.md` |

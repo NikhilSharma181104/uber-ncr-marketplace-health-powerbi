@@ -1,0 +1,8 @@
+# Decision Log
+
+| Date | Decision | Options Considered | Evidence / Reason | What Would Change My Mind |
+| :--- | :--- | :--- | :--- | :--- |
+| 2026-12-18 | Select `ncr_ride_bookings.csv` (Uber NCR, 150k rows) as primary dataset | Zomato (45.5k, no native cancels), DoorDash (197k, no cancel reasons), Uber NCR (150k, 48k native pre-trip failures) | Native `Booking Status` + cancellation reasons + `Avg VTAT`/`CTAT` + INR fares + 2024 timestamps support cancellation & supply analysis directly without synthetic failure labels. | Only if raw telemetry proved corrupt or unusable. |
+| 2026-12-18 | Keep `NULL` on missing `Avg VTAT`, `Avg CTAT`, `Booking Value`, and `Ratings` instead of coercing to `0` | Coerce `"null"` strings to `0` vs. true `NULL` | `48,000` non-started rides and `57,000` non-completed rides are *conditional nulls*; coercing to `0` would silently deflate averages (`AVG(Booking Value)`, `AVG(Avg VTAT)`). | Never—conditional nulls must remain `NULL` in analytics marts. |
+| 2026-12-18 | Build PostgreSQL Dimensional Mart (`raw` + `analytics` schemas + `mv_daily_zone_kpis`) alongside Power BI `.pbip` (TMDL) | Flat CSV into `.pbix` vs. Postgres Mart + `.pbip` TMDL | Enforces Foreign Key integrity (`0` orphan RLS zones), enables `0.00` SQL-vs-DAX tie-outs, supports DirectQuery/Composite storage-mode benchmarking, and keeps Power BI diffs readable in Git. | If dataset had no relational dimensions. |
+| 2026-12-18 | Disable Power BI `Auto date/time` globally and ignore local Privacy Levels for local CSV+JSON merge | Leave `Auto date/time` ON vs. explicit `Dim_Date` | Eliminates hidden `LocalDateTable_*` VertiPaq RAM bloat and enables single-table `USERELATIONSHIP` role-playing dates. | Never—enterprise BI standard. |
