@@ -1,0 +1,113 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 87.5265785525288,
+            "y": 551.11389892125032
+          },
+          "nodeIndex": "Dim_Customer_Cohort",
+          "nodeLineageTag": "0f871301-a534-4b69-83db-e9ab4adb6e1b",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 692.85034846227325,
+            "y": 472.75304174911378
+          },
+          "nodeIndex": "Dim_Date",
+          "nodeLineageTag": "a763753c-f4f0-4c99-81ad-117fb1f444c2",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 389.47895110969785,
+            "y": 640.87877338915939
+          },
+          "nodeIndex": "Dim_Payment",
+          "nodeLineageTag": "ed9d63b1-2dd0-4850-b268-ffd4188b330c",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 52.894770464915752,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Time_Slot",
+          "nodeLineageTag": "c6c8a0ac-4cbb-4a33-90b8-ea8ae3d74cb3",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 248.94886756659554
+          },
+          "nodeIndex": "Dim_Vehicle",
+          "nodeLineageTag": "25099a6e-ff84-4a18-9a24-c45c7059d76a",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 724.2835132000921,
+            "y": 0
+          },
+          "nodeIndex": "Dim_Zone",
+          "nodeLineageTag": "5699b2ca-8979-46b7-900f-6684eb3d5f53",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 387.96280126683,
+            "y": 199.93921986099113
+          },
+          "nodeIndex": "Fact_Bookings",
+          "nodeLineageTag": "0023bcef-4401-428f-9e93-0ce7666397ca",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 7
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 63.287087723234123,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

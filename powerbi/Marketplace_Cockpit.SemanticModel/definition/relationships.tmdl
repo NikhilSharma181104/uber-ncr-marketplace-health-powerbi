@@ -1,0 +1,29 @@
+relationship AutoDetected_4a11fa7d-3686-4b5e-8646-b31e7fd9d0d7
+	fromColumn: Fact_Bookings.Hour_Of_Day
+	toColumn: Dim_Time_Slot.Hour_Of_Day
+
+relationship AutoDetected_9eece55f-c002-413d-b953-f2b7cc1ed699
+	fromColumn: Fact_Bookings.Pickup_Location
+	toColumn: Dim_Zone.Pickup_Location
+
+relationship AutoDetected_7f44b494-75bd-4d6e-a0f6-8f6fa1b17a6f
+	fromColumn: Fact_Bookings.Vehicle_Type
+	toColumn: Dim_Vehicle.Vehicle_Type
+
+relationship AutoDetected_d7452b00-33e0-4fdc-9b92-fec755f09e67
+	fromColumn: Fact_Bookings.Payment_Method
+	toColumn: Dim_Payment.Payment_Method
+
+relationship AutoDetected_5cc6fa24-d738-42f3-892a-dff001910227
+	fromColumn: Fact_Bookings.Customer_ID
+	toColumn: Dim_Customer_Cohort.Customer_ID
+
+relationship 1d924e5f-cee1-2c1f-3ec2-43f62167fcc2
+	fromColumn: Fact_Bookings.Booking_Date
+	toColumn: Dim_Date.Date
+
+relationship 7eeff6e8-4ef6-0dc4-fb00-c845028bfbaa
+	isActive: false
+	fromColumn: Fact_Bookings.Settlement_Date
+	toColumn: Dim_Date.Date
+

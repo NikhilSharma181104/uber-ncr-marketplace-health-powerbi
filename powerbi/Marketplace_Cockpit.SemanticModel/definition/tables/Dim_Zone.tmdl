@@ -1,0 +1,64 @@
+table Dim_Zone
+	lineageTag: 5699b2ca-8979-46b7-900f-6684eb3d5f53
+
+	column Pickup_Location
+		dataType: string
+		lineageTag: f82705ce-343a-4e67-a5fb-08ba675274a9
+		summarizeBy: none
+		sourceColumn: Pickup_Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column NCR_Region
+		dataType: string
+		lineageTag: 50dd285e-0408-4007-bb91-8206983f9f51
+		summarizeBy: none
+		sourceColumn: NCR_Region
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager_Name
+		dataType: string
+		lineageTag: cbeba254-44f4-461d-9b2e-6a2cdd1f87a6
+		summarizeBy: none
+		sourceColumn: Manager_Name
+
+		annotation SummarizationSetBy = Automatic
+
+	column Manager_Email
+		dataType: string
+		lineageTag: 56aceed5-a716-4647-b66c-5eff832356cd
+		summarizeBy: none
+		sourceColumn: Manager_Email
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Zone = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(
+				        File.Contents(pProjectRoot & "\data\processed\dim_zone_manager.csv"),
+				        [Delimiter = ",", Columns = 4, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+				    ),
+				    Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Renamed  = Table.RenameColumns(Promoted, {
+				        {"pickup_location", "Pickup_Location"},
+				        {"ncr_region", "NCR_Region"},
+				        {"manager_name", "Manager_Name"},
+				        {"manager_email", "Manager_Email"}
+				    }),
+				    Typed   = Table.TransformColumnTypes(Renamed, {
+				        {"Pickup_Location", type text},
+				        {"NCR_Region", type text},
+				        {"Manager_Name", type text},
+				        {"Manager_Email", type text}
+				    }),
+				    Deduped = Table.Distinct(Typed, {"Pickup_Location"})
+				in
+				    Deduped
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

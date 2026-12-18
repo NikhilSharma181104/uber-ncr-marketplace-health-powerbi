@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Marketplace_Cockpit"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "a7a66854-1414-45e0-b6fd-32467c84ea64"
+  }
+}

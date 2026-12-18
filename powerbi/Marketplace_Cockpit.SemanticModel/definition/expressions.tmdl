@@ -1,0 +1,156 @@
+expression pProjectRoot = "d:\01_Learning\04_Data Analytics\Project\01_Tool Projects\T2_Marketplace Health Cockpit" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 62cee744-3e0e-4a9d-8f08-30fe6df21fac
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression RangeStart = #datetime(2024, 1, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: e0e60ecd-f3bc-40bc-8bd0-31af56d4c162
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = DateTime
+
+expression RangeEnd = #datetime(2025, 1, 1, 0, 0, 0) meta [IsParameterQuery=true, Type="DateTime", IsParameterQueryRequired=true]
+	lineageTag: 8732c1bc-f09d-4436-8050-7b64435e8b2d
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = DateTime
+
+expression fnCleanQuotedText =
+		// Reusable function: strips stray double quotes and trims leading/trailing whitespace safely
+		(inputText as nullable text) as nullable text =>
+		let
+		    Cleaned =
+		        if inputText = null then null
+		        else
+		            let
+		                NoQuotes = Text.Replace(inputText, """", ""),
+		                Trimmed  = Text.Trim(NoQuotes)
+		            in
+		                if Trimmed = "" or Text.Lower(Trimmed) = "null" then null else Trimmed
+		in
+		    Cleaned
+	lineageTag: ed9173cd-cb23-4225-acf0-5cd682e1254c
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+
+expression stg_NCR_Raw =
+		let
+		    // 1. Read raw CSV via pProjectRoot parameter (UTF-8)
+		    Source = Csv.Document(
+		        File.Contents(pProjectRoot & "\data\raw\ncr_ride_bookings.csv"),
+		        [Delimiter = ",", Columns = 21, Encoding = 65001, QuoteStyle = QuoteStyle.Csv]
+		    ),
+		    PromotedHeaders = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+		
+		    // 2. Replace literal "null" strings with true null across all 21 columns BEFORE typing
+		    AllCols = Table.ColumnNames(PromotedHeaders),
+		    ReplacedLiteralNulls = Table.ReplaceValue(
+		        PromotedHeaders,
+		        "null",
+		        null,
+		        Replacer.ReplaceValue,
+		        AllCols
+		    ),
+		
+		    // 3. Apply reusable custom function fnCleanQuotedText across all key text columns
+		    CleanedText = Table.TransformColumns(
+		        ReplacedLiteralNulls,
+		        {
+		            {"Booking ID", fnCleanQuotedText, type text},
+		            {"Customer ID", fnCleanQuotedText, type text},
+		            {"Booking Status", fnCleanQuotedText, type text},
+		            {"Vehicle Type", fnCleanQuotedText, type text},
+		            {"Pickup Location", fnCleanQuotedText, type text},
+		            {"Drop Location", fnCleanQuotedText, type text},
+		            {"Payment Method", fnCleanQuotedText, type text}
+		        }
+		    ),
+		
+		    // 4. Explicit data type casting (now zero DataFormat.Error on missing values!)
+		    TypedCols = Table.TransformColumnTypes(
+		        CleanedText,
+		        {
+		            {"Date", type date},
+		            {"Time", type time},
+		            {"Avg VTAT", type number},
+		            {"Avg CTAT", type number},
+		            {"Cancelled Rides by Customer", Int64.Type},
+		            {"Reason for cancelling by Customer", type text},
+		            {"Cancelled Rides by Driver", Int64.Type},
+		            {"Driver Cancellation Reason", type text},
+		            {"Incomplete Rides", Int64.Type},
+		            {"Incomplete Rides Reason", type text},
+		            {"Booking Value", Currency.Type},
+		            {"Ride Distance", type number},
+		            {"Driver Ratings", type number},
+		            {"Customer Rating", type number}
+		        }
+		    ),
+		
+		    // 5. Combine Date + Time into Booking_Timestamp for Incremental Refresh boundary filtering
+		    AddedTimestamp = Table.AddColumn(
+		        TypedCols,
+		        "Booking_Timestamp",
+		        each [Date] & [Time],
+		        type datetime
+		    ),
+		    FilteredIncremental = Table.SelectRows(
+		        AddedTimestamp,
+		        each [Booking_Timestamp] >= RangeStart and [Booking_Timestamp] < RangeEnd
+		    ),
+		
+		    // 6. Derived time & settlement attributes
+		    AddedHour = Table.AddColumn(FilteredIncremental, "Hour_Of_Day", each Time.Hour([Time]), Int64.Type),
+		    ReplacedPaymentNull = Table.ReplaceValue(AddedHour, null, "No Charge", Replacer.ReplaceValue, {"Payment Method"}),
+		    AddedSettlementDate = Table.AddColumn(
+		        ReplacedPaymentNull,
+		        "Settlement_Date",
+		        each if [Booking Value] = null then null
+		             else if List.Contains({"Credit Card", "Debit Card"}, [Payment Method]) then Date.AddDays([Date], 1)
+		             else [Date],
+		        type date
+		    )
+		in
+		    AddedSettlementDate
+	lineageTag: 54bef5d4-72c2-4470-a26c-db94052a4f39
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
+expression stg_Policy_JSON =
+		let
+		    // Reads JSON SLA policy (swap File.Contents with Web.Contents("https://...") for live REST API!)
+		    RawJson = Json.Document(File.Contents(pProjectRoot & "\data\processed\api_ncr_sla_policy.json")),
+		    SlaList = RawJson[sla_rules],
+		    AsTable = Table.FromList(SlaList, Splitter.SplitByNothing(), null, null, ExtraValues.Error),
+		    Expanded = Table.ExpandRecordColumn(
+		        AsTable,
+		        "Column1",
+		        {"vehicle_type", "vehicle_tier", "target_vtat_min", "base_fare_inr", "surge_cap_mult"},
+		        {"Vehicle_Type", "Vehicle_Tier", "Target_VTAT_Min", "Base_Fare_INR", "Surge_Cap_Mult"}
+		    ),
+		    Typed = Table.TransformColumnTypes(
+		        Expanded,
+		        {
+		            {"Vehicle_Type", type text},
+		            {"Vehicle_Tier", type text},
+		            {"Target_VTAT_Min", type number},
+		            {"Base_Fare_INR", Currency.Type},
+		            {"Surge_Cap_Mult", type number}
+		        }
+		    )
+		in
+		    Typed
+	lineageTag: e109efc2-6baa-4025-bea7-13971b7683a3
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

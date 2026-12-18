@@ -1,0 +1,66 @@
+table Dim_Vehicle
+	lineageTag: 25099a6e-ff84-4a18-9a24-c45c7059d76a
+
+	column Vehicle_Type
+		dataType: string
+		lineageTag: f0ce4c51-aaf6-4317-9a35-9591ce1e3cd7
+		summarizeBy: none
+		sourceColumn: Vehicle_Type
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Tier
+		dataType: string
+		lineageTag: 2e0bfca4-fe7c-4963-96ec-901cec4ad825
+		summarizeBy: none
+		sourceColumn: Vehicle_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target_VTAT_Min
+		dataType: double
+		lineageTag: 79862366-700a-45e7-bbcc-5079c6866492
+		summarizeBy: none
+		sourceColumn: Target_VTAT_Min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Base_Fare_INR
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 689c818d-e63c-442d-a5ed-05d050318084
+		summarizeBy: none
+		sourceColumn: Base_Fare_INR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column Surge_Cap_Mult
+		dataType: double
+		lineageTag: dd9f97cc-5f8e-4b85-aca9-9eaa60b045e9
+		summarizeBy: none
+		sourceColumn: Surge_Cap_Mult
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Dim_Vehicle = m
+		mode: import
+		source =
+				let
+				    Source   = stg_NCR_Raw,
+				    Distinct = Table.Distinct(Table.SelectColumns(Source, {"Vehicle Type"})),
+				    Renamed  = Table.RenameColumns(Distinct, {{"Vehicle Type", "Vehicle_Type"}}),
+				    Merged   = Table.NestedJoin(Renamed, {"Vehicle_Type"}, stg_Policy_JSON, {"Vehicle_Type"}, "Policy", JoinKind.LeftOuter),
+				    Expanded = Table.ExpandTableColumn(Merged, "Policy", {"Vehicle_Tier", "Target_VTAT_Min", "Base_Fare_INR", "Surge_Cap_Mult"})
+				in
+				    Expanded
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

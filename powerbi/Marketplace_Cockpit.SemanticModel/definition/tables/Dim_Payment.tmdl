@@ -1,0 +1,41 @@
+table Dim_Payment
+	lineageTag: ed9d63b1-2dd0-4850-b268-ffd4188b330c
+
+	column Payment_Method
+		dataType: string
+		lineageTag: 558b06b9-946d-487b-a216-2921fb36bda2
+		summarizeBy: none
+		sourceColumn: Payment_Method
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Group
+		dataType: string
+		lineageTag: c4ea5fb9-902a-4166-9231-d0702a343921
+		summarizeBy: none
+		sourceColumn: Payment_Group
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Payment = m
+		mode: import
+		source =
+				let
+				    Source   = stg_NCR_Raw,
+				    Distinct = Table.Distinct(Table.SelectColumns(Source, {"Payment Method"})),
+				    Renamed  = Table.RenameColumns(Distinct, {{"Payment Method", "Payment_Method"}}),
+				    Grouped  = Table.AddColumn(
+				        Renamed,
+				        "Payment_Group",
+				        each if [Payment_Method] = "No Charge" then "Unfulfilled / No Charge"
+				             else if [Payment_Method] = "Cash" then "Cash"
+				             else "Digital (UPI/Card/Wallet)",
+				        type text
+				    )
+				in
+				    Grouped
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

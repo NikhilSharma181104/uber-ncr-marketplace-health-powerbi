@@ -52,4 +52,30 @@
 ## 5. Documented Data Quirks & Guardrails
 1. **Primary-Key Finding:** Raw `Booking ID` (`"""CNR..."""`) contains occasional generator collisions below `150,000` unique values; PostgreSQL therefore uses surrogate `booking_sk BIGSERIAL`, and Power BI counts attempts with `COUNTROWS(Fact_Bookings)`.
 2. **Conditional Null Policy:** Literal `"null"` strings are converted to true SQL `NULL` (never `0`) so `AVG(avg_vtat)` and `AVG(booking_value_inr)` are never distorted.
-3. **Pending Power BI Tie-Out:** Once the `.pbip` semantic model imports `analytics.*`, `sql/02_kpi_reconciliation.sql` will reconcile every DAX card (`150,000`, `93,000`, `₹47,260,574.00`, `8.51`) to `0.00` difference.
+3. **Pending Power BI Tie-Out:** Once DAX measures are authored in `powerbi/Marketplace_Cockpit.pbip`, every KPI card will tie to the SQL baselines below (`0.00` discrepancy).
+
+---
+
+## 6. Master SQL Reconciliation Baselines (`sql/02_kpi_reconciliation.sql`)
+
+### 6.1 Overall Funnel, Revenue & ID Collisions
+- **Bookings & Funnel:** `150,000` total attempts | `93,000` Completed (`62.00%`) | `57,000` Failed (`38.00%`)
+- **Failure Split:** `27,000` Driver Cancels + `10,500` No Driver Found (`65.79%` supply share of failures) + `10,500` Customer Cancels + `9,000` Incomplete
+- **Revenue & Wait Times:** `₹47,260,574.00` Completed GMV | `8.46` min overall Mean `Avg VTAT` | `29.15` min Mean `Avg CTAT`
+- **Primary-Key Collision Proof:** `150,000` total rows vs. **`148,767` distinct `Booking ID`s** (**`1,233` duplicate ID rows**). Proves `COUNTROWS(Fact_Bookings)` is mandatory instead of `DISTINCTCOUNT(Booking_ID)`.
+
+### 6.2 H1 Wait-Time Threshold Baseline (`Avg VTAT` Band, Assigned Rides = `139,500`)
+| `vtat_band` | Assigned Bookings | Customer Cancels | Customer Cancel % |
+| :--- | :---: | :---: | :---: |
+| `01. <= 5 min` | `31,311` | `33` | `0.11%` |
+| `02. 5-8 min` | `35,961` | `2,107` | `5.86%` |
+| `03. 8-12 min` | `45,491` | `2,781` | `6.11%` |
+| `04. > 12 min` | `26,737` | `5,579` | `20.87%` |
+
+### 6.3 H3 Customer Repeat-Cohort Baseline (`148,788` Distinct Customers)
+| First Attempt Outcome | Distinct Customers | Repeat Customers (`2+`) | Repeat Rate % |
+| :--- | :---: | :---: | :---: |
+| `First Ride Completed` | `92,264` | `748` | `0.81%` |
+| `First Ride Supply-Failed` | `37,187` | `302` | `0.81%` |
+| `First Ride Other-Failed` | `19,337` | `156` | `0.81%` |
+*(Repeat rate is uniform at `0.81%` across all initial outcomes, showing independent Customer ID generation rather than true longitudinal churn in the source dataset.)*

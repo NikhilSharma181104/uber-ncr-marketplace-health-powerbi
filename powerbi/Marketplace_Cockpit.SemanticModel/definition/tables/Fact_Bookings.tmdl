@@ -1,0 +1,328 @@
+table Fact_Bookings
+	lineageTag: 0023bcef-4401-428f-9e93-0ce7666397ca
+
+	column Booking_ID
+		dataType: string
+		lineageTag: e094c556-4814-4f5e-ae86-c4c92153e19d
+		summarizeBy: none
+		sourceColumn: Booking_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Customer_ID
+		dataType: string
+		isHidden
+		lineageTag: 1444dbc8-8dce-4fe7-aa19-f9830342ed3f
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 0c124e2f-bb4c-4f9a-bd15-0cf54ab44c86
+		summarizeBy: none
+		sourceColumn: Booking_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Settlement_Date
+		dataType: dateTime
+		isHidden
+		formatString: Long Date
+		lineageTag: 512a1b61-0c58-46aa-9fa0-ecb30b0a9939
+		summarizeBy: none
+		sourceColumn: Settlement_Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Booking_Time
+		dataType: dateTime
+		formatString: Long Time
+		lineageTag: d77fbd95-2e6b-404a-9f83-67bbd2a9c841
+		summarizeBy: none
+		sourceColumn: Booking_Time
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Time
+
+	column Hour_Of_Day
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: dbd41237-6e7b-4a85-82b6-09e6bfc1cc1e
+		summarizeBy: none
+		sourceColumn: Hour_Of_Day
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 7371dc46-0e6a-406a-8621-e2cb15685d30
+		summarizeBy: none
+		sourceColumn: Booking_Timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column Booking_Status
+		dataType: string
+		lineageTag: 6176fc0f-f961-43b9-be0d-1780655764ce
+		summarizeBy: none
+		sourceColumn: Booking_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column Failure_Reason
+		dataType: string
+		lineageTag: 7bda6fb0-743b-4fad-8487-696ddb680b3d
+		summarizeBy: none
+		sourceColumn: Failure_Reason
+
+		annotation SummarizationSetBy = Automatic
+
+	column Vehicle_Type
+		dataType: string
+		isHidden
+		lineageTag: 6e9f3670-c9a3-4b3c-b469-b8261bbb9234
+		summarizeBy: none
+		sourceColumn: Vehicle_Type
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Pickup_Location
+		dataType: string
+		isHidden
+		lineageTag: 04a71e95-379d-430d-af57-0da54b85401d
+		summarizeBy: none
+		sourceColumn: Pickup_Location
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Drop_Location
+		dataType: string
+		lineageTag: 2908e535-edeb-4abf-9b68-d8a7577baabc
+		summarizeBy: none
+		sourceColumn: Drop_Location
+
+		annotation SummarizationSetBy = Automatic
+
+	column Payment_Method
+		dataType: string
+		isHidden
+		lineageTag: 21060696-b1ad-4540-a703-8ae9a6195c3f
+		summarizeBy: none
+		sourceColumn: Payment_Method
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Avg_VTAT
+		dataType: double
+		lineageTag: c3e281ad-e4ce-4f47-90d8-9493ca3abd15
+		summarizeBy: sum
+		sourceColumn: Avg_VTAT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Avg_CTAT
+		dataType: double
+		lineageTag: 561b210a-4099-45d1-8626-36a10cc93c7d
+		summarizeBy: sum
+		sourceColumn: Avg_CTAT
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column VTAT_Band
+		dataType: string
+		lineageTag: fddb0dab-d78f-49fd-9373-0055565a0326
+		summarizeBy: none
+		sourceColumn: VTAT_Band
+
+		annotation SummarizationSetBy = Automatic
+
+	column Target_VTAT_Min
+		dataType: double
+		lineageTag: d228b518-2229-4243-8bdb-328e25f1528a
+		summarizeBy: sum
+		sourceColumn: Target_VTAT_Min
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Booking_Value_INR
+		dataType: decimal
+		formatString: "₹"\ #,0.###############;#,0.###############\ -"₹";"₹"\ #,0.###############
+		lineageTag: 0dd1a853-2968-4119-bdb3-cf6791b0702e
+		summarizeBy: sum
+		sourceColumn: Booking_Value_INR
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
+
+	column Ride_Distance_KM
+		dataType: double
+		lineageTag: 8e797e17-6531-42f1-bee1-da452568ea53
+		summarizeBy: sum
+		sourceColumn: Ride_Distance_KM
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Driver_Rating
+		dataType: double
+		lineageTag: a776addc-7410-40b4-9229-73079a14722d
+		summarizeBy: sum
+		sourceColumn: Driver_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Customer_Rating
+		dataType: double
+		lineageTag: dd7559fa-5f95-4990-96fa-4ccfa70da1cb
+		summarizeBy: sum
+		sourceColumn: Customer_Rating
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column Is_Completed
+		dataType: int64
+		formatString: 0
+		lineageTag: 95597274-483b-4594-a012-8ccd94c3bc96
+		summarizeBy: sum
+		sourceColumn: Is_Completed
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Failed_Booking
+		dataType: int64
+		formatString: 0
+		lineageTag: 0e1e2d29-93c7-45d1-846e-2f4125de0e07
+		summarizeBy: sum
+		sourceColumn: Is_Failed_Booking
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_Supply_Failure
+		dataType: int64
+		formatString: 0
+		lineageTag: e7f2b4ca-1a39-4bcc-a983-defa73ffc724
+		summarizeBy: sum
+		sourceColumn: Is_Supply_Failure
+
+		annotation SummarizationSetBy = Automatic
+
+	column Is_VTAT_Breach_Default
+		dataType: int64
+		formatString: 0
+		lineageTag: 5e1631ad-5e1e-48d1-8c13-9c0977e55910
+		summarizeBy: sum
+		sourceColumn: Is_VTAT_Breach_Default
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Fact_Bookings = m
+		mode: import
+		source =
+				let
+				    Source = stg_NCR_Raw,
+				    MergedSLA = Table.NestedJoin(Source, {"Vehicle Type"}, stg_Policy_JSON, {"Vehicle_Type"}, "SLA", JoinKind.LeftOuter),
+				    ExpandedSLA = Table.ExpandTableColumn(MergedSLA, "SLA", {"Target_VTAT_Min"}, {"Target_VTAT_Min"}),
+				
+				    WithFlags = Table.AddColumn(ExpandedSLA, "Is_Completed", each if [Booking Status] = "Completed" then 1 else 0, Int64.Type),
+				    WithFail  = Table.AddColumn(WithFlags, "Is_Failed_Booking", each if [Booking Status] <> "Completed" then 1 else 0, Int64.Type),
+				    WithSupp  = Table.AddColumn(WithFail, "Is_Supply_Failure", each if List.Contains({"No Driver Found", "Cancelled by Driver"}, [Booking Status]) then 1 else 0, Int64.Type),
+				
+				    WithVTATBand = Table.AddColumn(
+				        WithSupp,
+				        "VTAT_Band",
+				        each if [Avg VTAT] = null then "No Driver Assigned"
+				             else if [Avg VTAT] <= 5 then "01. <= 5 min"
+				             else if [Avg VTAT] <= 8 then "02. 5-8 min"
+				             else if [Avg VTAT] <= 12 then "03. 8-12 min"
+				             else "04. > 12 min",
+				        type text
+				    ),
+				    WithBreach = Table.AddColumn(
+				        WithVTATBand,
+				        "Is_VTAT_Breach_Default",
+				        each if [Avg VTAT] = null then null else if [Avg VTAT] > [Target_VTAT_Min] then 1 else 0,
+				        Int64.Type
+				    ),
+				    WithReason = Table.AddColumn(
+				        WithBreach,
+				        "Failure_Reason",
+				        each if [Booking Status] = "Completed" then "Completed"
+				             else if [Booking Status] = "No Driver Found" then "No Driver Available"
+				             else if [Booking Status] = "Cancelled by Driver" then ([Driver Cancellation Reason] ?? "Driver Cancelled (Unspecified)")
+				             else if [Booking Status] = "Cancelled by Customer" then ([Reason for cancelling by Customer] ?? "Customer Cancelled (Unspecified)")
+				             else ([Incomplete Rides Reason] ?? "Incomplete (Unspecified)"),
+				        type text
+				    ),
+				
+				    Selected = Table.SelectColumns(
+				        WithReason,
+				        {
+				            "Booking ID", "Customer ID", "Date", "Settlement_Date", "Time", "Hour_Of_Day",
+				            "Booking_Timestamp", "Booking Status", "Failure_Reason", "Vehicle Type",
+				            "Pickup Location", "Drop Location", "Payment Method",
+				            "Avg VTAT", "Avg CTAT", "VTAT_Band", "Target_VTAT_Min",
+				            "Booking Value", "Ride Distance", "Driver Ratings", "Customer Rating",
+				            "Is_Completed", "Is_Failed_Booking", "Is_Supply_Failure", "Is_VTAT_Breach_Default"
+				        }
+				    ),
+				    Renamed = Table.RenameColumns(
+				        Selected,
+				        {
+				            {"Booking ID", "Booking_ID"},
+				            {"Customer ID", "Customer_ID"},
+				            {"Date", "Booking_Date"},
+				            {"Time", "Booking_Time"},
+				            {"Booking Status", "Booking_Status"},
+				            {"Vehicle Type", "Vehicle_Type"},
+				            {"Pickup Location", "Pickup_Location"},
+				            {"Drop Location", "Drop_Location"},
+				            {"Payment Method", "Payment_Method"},
+				            {"Avg VTAT", "Avg_VTAT"},
+				            {"Avg CTAT", "Avg_CTAT"},
+				            {"Booking Value", "Booking_Value_INR"},
+				            {"Ride Distance", "Ride_Distance_KM"},
+				            {"Driver Ratings", "Driver_Rating"},
+				            {"Customer Rating", "Customer_Rating"}
+				        }
+				    )
+				in
+				    Renamed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

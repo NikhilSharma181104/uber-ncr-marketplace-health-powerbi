@@ -1,0 +1,177 @@
+table Dim_Date
+	lineageTag: a763753c-f4f0-4c99-81ad-117fb1f444c2
+	dataCategory: Time
+
+	column Date
+		dataType: dateTime
+		isKey
+		formatString: Long Date
+		lineageTag: c1ac82d6-6e1c-46ea-a9a5-46b1fc6740e5
+		summarizeBy: none
+		sourceColumn: Date
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Year
+		dataType: int64
+		formatString: 0
+		lineageTag: a987da12-070e-4fe0-9995-b0cd74005757
+		summarizeBy: none
+		sourceColumn: Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Quarter
+		dataType: string
+		lineageTag: 6a0b48a3-6c67-439a-912c-ab32009dc3ee
+		summarizeBy: none
+		sourceColumn: Quarter
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ee6c8884-8e75-4479-9583-7fee5043b11c
+		summarizeBy: none
+		sourceColumn: Month_Num
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Month_Short
+		dataType: string
+		lineageTag: 9f74b507-95c9-4196-96f3-e4229e40e002
+		summarizeBy: none
+		sourceColumn: Month_Short
+		sortByColumn: Month_Num
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Month
+		dataType: string
+		lineageTag: 13a3132a-815d-4207-8b15-f8cf313e24f0
+		summarizeBy: none
+		sourceColumn: Year_Month
+		sortByColumn: Year_Month_Sort
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Year_Month_Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: a4487874-e16b-4127-90d4-bfc37a137f2c
+		summarizeBy: none
+		sourceColumn: Year_Month_Sort
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Week_Start
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 10c34085-05f3-4300-88f2-9e9e5b4ca56a
+		summarizeBy: none
+		sourceColumn: Week_Start
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Day_Of_Week_Num
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: bd486fce-eb95-4f72-99a7-eb84e5b7c105
+		summarizeBy: none
+		sourceColumn: Day_Of_Week_Num
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Name
+		dataType: string
+		lineageTag: 4a4a9099-012f-4d92-a1d5-62b9fa8ddc79
+		summarizeBy: none
+		sourceColumn: Day_Name
+		sortByColumn: Day_Of_Week_Num
+
+		changedProperty = IsHidden
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column Day_Category
+		dataType: string
+		lineageTag: b07caab1-8e0c-40a4-aef5-27212c093c71
+		summarizeBy: none
+		sourceColumn: Day_Category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column Half_Year
+		dataType: string
+		lineageTag: e741dab0-3b0a-43af-8c35-859e90048e45
+		summarizeBy: none
+		sourceColumn: Half_Year
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Date = m
+		mode: import
+		source =
+				let
+				    StartDate = #date(2024, 1, 1),
+				    EndDate   = #date(2025, 1, 5),
+				    DayCount  = Duration.Days(EndDate - StartDate) + 1,
+				    DateList  = List.Dates(StartDate, DayCount, #duration(1, 0, 0, 0)),
+				    BaseTable = Table.FromList(DateList, Splitter.SplitByNothing(), {"Date"}, null, ExtraValues.Error),
+				    TypedDate = Table.TransformColumnTypes(BaseTable, {{"Date", type date}}),
+				    WithYear  = Table.AddColumn(TypedDate, "Year", each Date.Year([Date]), Int64.Type),
+				    WithQtr   = Table.AddColumn(WithYear, "Quarter", each "Q" & Text.From(Date.QuarterOfYear([Date])), type text),
+				    WithMNum  = Table.AddColumn(WithQtr, "Month_Num", each Date.Month([Date]), Int64.Type),
+				    WithMName = Table.AddColumn(WithMNum, "Month_Short", each Date.ToText([Date], "MMM"), type text),
+				    WithYM    = Table.AddColumn(WithMName, "Year_Month", each Date.ToText([Date], "yyyy-MM"), type text),
+				    WithYMSrt = Table.AddColumn(WithYM, "Year_Month_Sort", each Date.Year([Date]) * 100 + Date.Month([Date]), Int64.Type),
+				    WithWeek  = Table.AddColumn(WithYMSrt, "Week_Start", each Date.StartOfWeek([Date], Day.Monday), type date),
+				    WithDoW   = Table.AddColumn(WithWeek, "Day_Of_Week_Num", each Date.DayOfWeek([Date], Day.Monday) + 1, Int64.Type),
+				    WithDName = Table.AddColumn(WithDoW, "Day_Name", each Date.ToText([Date], "ddd"), type text),
+				    WithWknd  = Table.AddColumn(WithDName, "Day_Category", each if [Day_Of_Week_Num] >= 6 then "Weekend" else "Weekday", type text),
+				    WithHalf  = Table.AddColumn(WithWknd, "Half_Year", each if [Month_Num] <= 6 then "H1 2024" else "H2 2024", type text)
+				in
+				    WithHalf
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

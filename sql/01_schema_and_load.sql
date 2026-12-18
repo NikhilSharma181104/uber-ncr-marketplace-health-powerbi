@@ -1,5 +1,5 @@
 -- =============================================================================
--- T2 Marketplace Health Cockpit: PostgreSQL Dimensional Mart & Materialized View
+-- Uber NCR Marketplace Health Cockpit: PostgreSQL Dimensional Mart & Materialized View
 -- Database: t2_marketplace
 -- =============================================================================
 

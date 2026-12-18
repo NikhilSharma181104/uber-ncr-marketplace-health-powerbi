@@ -1,0 +1,96 @@
+table Dim_Customer_Cohort
+	lineageTag: 0f871301-a534-4b69-83db-e9ab4adb6e1b
+
+	column Customer_ID
+		dataType: string
+		lineageTag: d47de814-3754-4c8c-a92d-bbc54fc6eae6
+		summarizeBy: none
+		sourceColumn: Customer_ID
+
+		annotation SummarizationSetBy = Automatic
+
+	column Total_Attempts_2024
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cce22c4-e78c-4563-8727-c7b05015b0b9
+		summarizeBy: none
+		sourceColumn: Total_Attempts_2024
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Booking_Status
+		dataType: string
+		lineageTag: 48f52c59-ee71-46ab-b3ff-cdb77abddc69
+		summarizeBy: none
+		sourceColumn: First_Booking_Status
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Booking_Date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: e7962fe8-10d6-4d05-a26f-85fdd99a6b09
+		summarizeBy: none
+		sourceColumn: First_Booking_Date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column Customer_Frequency_Tier
+		dataType: string
+		lineageTag: 678900b9-42bb-4cf1-a6c7-ecf0aeac5ef0
+		summarizeBy: none
+		sourceColumn: Customer_Frequency_Tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column First_Attempt_Outcome
+		dataType: string
+		lineageTag: a7528f6d-f877-4357-bb17-66099c429d26
+		summarizeBy: none
+		sourceColumn: First_Attempt_Outcome
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Dim_Customer_Cohort = m
+		mode: import
+		source =
+				let
+				    Source = Table.SelectColumns(stg_NCR_Raw, {"Customer ID", "Booking_Timestamp", "Booking Status"}),
+				    Sorted = Table.Sort(Source, {{"Customer ID", Order.Ascending}, {"Booking_Timestamp", Order.Ascending}}),
+				    // Buffer ensures Power Query preserves chronological sort before taking List.First!
+				    Buffered = Table.Buffer(Sorted),
+				    Grouped = Table.Group(
+				        Buffered,
+				        {"Customer ID"},
+				        {
+				            {"Total_Attempts_2024", each Table.RowCount(_), Int64.Type},
+				            {"First_Booking_Status", each List.First([Booking Status]), type text},
+				            {"First_Booking_Date", each DateTime.Date(List.First([Booking_Timestamp])), type date}
+				        }
+				    ),
+				    WithCohortSeg = Table.AddColumn(
+				        Grouped,
+				        "Customer_Frequency_Tier",
+				        each if [Total_Attempts_2024] = 1 then "1x One-Time"
+				             else if [Total_Attempts_2024] = 2 then "2x Repeat"
+				             else "3+ Loyal",
+				        type text
+				    ),
+				    WithFirstOutcome = Table.AddColumn(
+				        WithCohortSeg,
+				        "First_Attempt_Outcome",
+				        each if [First_Booking_Status] = "Completed" then "First Ride Completed"
+				             else if List.Contains({"No Driver Found", "Cancelled by Driver"}, [First_Booking_Status]) then "First Ride Supply-Failed"
+				             else "First Ride Other-Failed",
+				        type text
+				    ),
+				    Renamed = Table.RenameColumns(WithFirstOutcome, {{"Customer ID", "Customer_ID"}})
+				in
+				    Renamed
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+
