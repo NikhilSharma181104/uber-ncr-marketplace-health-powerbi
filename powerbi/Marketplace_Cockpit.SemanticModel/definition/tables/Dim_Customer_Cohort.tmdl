@@ -7,6 +7,8 @@ table Dim_Customer_Cohort
 		summarizeBy: none
 		sourceColumn: Customer_ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Total_Attempts_2024
@@ -16,6 +18,8 @@ table Dim_Customer_Cohort
 		summarizeBy: none
 		sourceColumn: Total_Attempts_2024
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column First_Booking_Status
@@ -23,6 +27,8 @@ table Dim_Customer_Cohort
 		lineageTag: 48f52c59-ee71-46ab-b3ff-cdb77abddc69
 		summarizeBy: none
 		sourceColumn: First_Booking_Status
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -32,6 +38,8 @@ table Dim_Customer_Cohort
 		lineageTag: e7962fe8-10d6-4d05-a26f-85fdd99a6b09
 		summarizeBy: none
 		sourceColumn: First_Booking_Date
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -43,6 +51,8 @@ table Dim_Customer_Cohort
 		summarizeBy: none
 		sourceColumn: Customer_Frequency_Tier
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column First_Attempt_Outcome
@@ -50,6 +60,8 @@ table Dim_Customer_Cohort
 		lineageTag: a7528f6d-f877-4357-bb17-66099c429d26
 		summarizeBy: none
 		sourceColumn: First_Attempt_Outcome
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

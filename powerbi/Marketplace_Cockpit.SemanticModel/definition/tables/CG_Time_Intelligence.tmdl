@@ -1,0 +1,41 @@
+table CG_Time_Intelligence
+	lineageTag: 4df034e2-ac89-401a-810a-a9c6daff0c4e
+
+	calculationGroup
+		precedence: 20
+
+		calculationItem Current = SELECTEDMEASURE()
+
+		calculationItem MTD = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATESMTD(Dim_Date[Date])))
+
+		calculationItem 'Prior Month' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)))
+
+		calculationItem MoM = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), VAR _C = SELECTEDMEASURE() VAR _P = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)) RETURN IF(NOT(ISBLANK(_P)), _C - _P))
+
+		calculationItem 'MoM %' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), VAR _C = SELECTEDMEASURE() VAR _P = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)) RETURN DIVIDE(_C - _P, _P))
+
+			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASUREFORMATSTRING(), "0.0%;-0.0%;0.0%")
+
+		calculationItem '7D Rolling Avg' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), AVERAGEX(DATESINPERIOD(Dim_Date[Date], MAX(Dim_Date[Date]), -7, DAY), SELECTEDMEASURE()))
+
+	column 'Time Calc'
+		dataType: string
+		lineageTag: c8fd305c-90fd-4268-86aa-fcf55c2f08c6
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 7d1c59be-504d-4ec3-b2d8-43cbf7ba01b9
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CG_Time_Intelligence = calculationGroup
+		mode: import
+

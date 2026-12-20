@@ -1,6 +1,7 @@
 model Model
 	culture: en-US
 	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
 	sourceQueryCulture: en-IN
 	valueFilterBehavior: independent
 	dataAccessOptions
@@ -9,9 +10,9 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["pProjectRoot","RangeStart","RangeEnd","fnCleanQuotedText","stg_NCR_Raw","stg_Policy_JSON","Dim_Date","Dim_Time_Slot","Dim_Zone","Dim_Vehicle","Dim_Payment","Dim_Customer_Cohort","Fact_Bookings"]
+annotation PBI_QueryOrder = ["pProjectRoot","RangeStart","RangeEnd","fnCleanQuotedText","stg_NCR_Raw","stg_Policy_JSON","Dim_Date","Dim_Time_Slot","Dim_Zone","Dim_Vehicle","Dim_Payment","Dim_Customer_Cohort","Fact_Bookings","_Measures"]
 
-annotation PBI_ProTooling = ["DevMode"]
+annotation PBI_ProTooling = ["DevMode","CalcGroup"]
 
 ref table Dim_Date
 ref table Dim_Time_Slot
@@ -20,6 +21,11 @@ ref table Dim_Vehicle
 ref table Dim_Payment
 ref table Dim_Customer_Cohort
 ref table Fact_Bookings
+ref table _Measures
+ref table CG_Time_Intelligence
+ref table CG_Metric_Unit
+ref table FP_Breakdown_Dim
+ref table P_Target_VTAT_Min
 
 ref cultureInfo en-US
 

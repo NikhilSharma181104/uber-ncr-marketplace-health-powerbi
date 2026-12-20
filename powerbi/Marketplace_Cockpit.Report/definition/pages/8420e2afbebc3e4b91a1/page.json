@@ -1,0 +1,20 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
+  "name": "8420e2afbebc3e4b91a1",
+  "displayName": "01_Exec_Health",
+  "displayOption": "FitToPage",
+  "height": 1080,
+  "width": 1920,
+  "visualInteractions": [
+    {
+      "source": "207c96b0e449b901056a",
+      "target": "c49e7121222ad03bc790",
+      "type": "NoFilter"
+    },
+    {
+      "source": "207c96b0e449b901056a",
+      "target": "31e5ba673e05c8199cd8",
+      "type": "NoFilter"
+    }
+  ]
+}

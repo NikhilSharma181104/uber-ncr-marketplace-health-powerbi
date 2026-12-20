@@ -8,6 +8,8 @@ table Dim_Time_Slot
 		summarizeBy: none
 		sourceColumn: Hour_Of_Day
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Hour_Label
@@ -15,6 +17,8 @@ table Dim_Time_Slot
 		lineageTag: 26338a6b-20fe-456d-8536-567826007025
 		summarizeBy: none
 		sourceColumn: Hour_Label
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -27,11 +31,12 @@ table Dim_Time_Slot
 
 		changedProperty = SortByColumn
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Day_Period_Sort
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: a8e8d7ee-d9a9-40d0-83a2-5121c5bca10e
 		summarizeBy: none

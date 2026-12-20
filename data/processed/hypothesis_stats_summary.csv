@@ -1,0 +1,4 @@
+hypothesis,metric_a,metric_b,diff_pp,p_value,verdict
+H1_VTAT_Threshold,0.105,14.41,14.305,0.0,Supported
+H2_Zone_Mix_Spread,34.769,42.854,8.085,0.5486305789443109,Rejected
+H3_Supply_and_Retention,0.811,0.81,-0.0,0.9926400070704996,"Supply=65.8%, Ret=-0.00pp"

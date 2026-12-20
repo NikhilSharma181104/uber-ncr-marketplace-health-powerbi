@@ -79,3 +79,17 @@
 | `First Ride Supply-Failed` | `37,187` | `302` | `0.81%` |
 | `First Ride Other-Failed` | `19,337` | `156` | `0.81%` |
 *(Repeat rate is uniform at `0.81%` across all initial outcomes, showing independent Customer ID generation rather than true longitudinal churn in the source dataset.)*
+
+---
+
+## 7. Power BI Semantic Model & DAX Measure Tie-Out (`0.00` Discrepancy)
+| Check / Metric | PostgreSQL Baseline | Power BI (`Marketplace_Cockpit.pbip`) | Discrepancy |
+| :--- | :---: | :---: | :---: |
+| Total Bookings (`COUNTROWS`) | `150,000` | `150,000` (`150K`) | `0.00` |
+| Completed Bookings | `93,000` | `93,000` | `0.00` |
+| Completed GMV (INR) | `47,260,574.00` | `₹4,72,60,574` (`₹47M`) | `0.00` |
+| Overall Mean `Avg VTAT` (min) | `8.46` | `8.46` | `0.00` |
+| Regional Bookings (Gurgaon / Noida / Delhi) | `45,211` / `22,780` / `82,009` | `45,211` / `22,780` / `82,009` | `0.00` |
+| Cohort Customers (`Completed` / `Other-Failed` / `Supply-Failed`) | `92,264` / `19,337` / `37,187` (`148,788`) | `92,264` / `19,337` / `37,187` (`1,48,788`, `0.8%`) | `0` |
+| Evening Peak Supply Failure Rate % (`17:00–21:00`) | `24.93%` | `24.93%` | `0.00` |
+| Customer Cancel % (Excl `No Driver Found` & `Incomplete`) | `8.05%` | `8.05%` | `0.00` |

@@ -1,0 +1,173 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "56f55eed5d263940cb2a",
+  "position": {
+    "x": 0,
+    "y": 605,
+    "z": 6000,
+    "height": 232.5,
+    "width": 960,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "pivotTable",
+    "query": {
+      "queryState": {
+        "Columns": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Time_Slot"
+                    }
+                  },
+                  "Property": "Day_Period"
+                }
+              },
+              "queryRef": "Dim_Time_Slot.Day_Period",
+              "nativeQueryRef": "Day_Period",
+              "active": true
+            }
+          ]
+        },
+        "Rows": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Zone"
+                    }
+                  },
+                  "Property": "NCR_Region"
+                }
+              },
+              "queryRef": "Dim_Zone.NCR_Region",
+              "nativeQueryRef": "NCR_Region",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Zone"
+                    }
+                  },
+                  "Property": "Pickup_Location"
+                }
+              },
+              "queryRef": "Dim_Zone.Pickup_Location",
+              "nativeQueryRef": "Pickup_Location",
+              "active": false
+            }
+          ]
+        },
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Failure Rate %"
+                }
+              },
+              "queryRef": "_Measures.Failure Rate %",
+              "nativeQueryRef": "Failure Rate %"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "visualTooltip": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "section": {
+              "expr": {
+                "Literal": {
+                  "Value": "'707d6a2070aa9c00d028'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "2acf2e81961359b6894e",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Zone"
+              }
+            },
+            "Property": "NCR_Region"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "98099b46c6762d9e0aec",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Zone"
+              }
+            },
+            "Property": "Pickup_Location"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "1360e00554c400601b11",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Dim_Time_Slot"
+              }
+            },
+            "Property": "Day_Period"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "f0d24c5844627b107376",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "_Measures"
+              }
+            },
+            "Property": "Failure Rate %"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

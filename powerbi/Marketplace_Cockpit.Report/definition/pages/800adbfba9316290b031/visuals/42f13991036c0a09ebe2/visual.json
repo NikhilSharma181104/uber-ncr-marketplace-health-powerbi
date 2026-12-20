@@ -1,0 +1,97 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "42f13991036c0a09ebe2",
+  "position": {
+    "x": 960,
+    "y": 390,
+    "z": 5000,
+    "height": 340,
+    "width": 960,
+    "tabOrder": 5000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Vehicle"
+                    }
+                  },
+                  "Property": "Vehicle_Type"
+                }
+              },
+              "queryRef": "Dim_Vehicle.Vehicle_Type",
+              "nativeQueryRef": "Vehicle_Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Vehicle"
+                    }
+                  },
+                  "Property": "Target_VTAT_Min"
+                }
+              },
+              "queryRef": "Dim_Vehicle.Target_VTAT_Min",
+              "nativeQueryRef": "Target_VTAT_Min"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg VTAT (min)"
+                }
+              },
+              "queryRef": "_Measures.Avg VTAT (min)",
+              "nativeQueryRef": "Avg VTAT (min)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sim SLA Breach %"
+                }
+              },
+              "queryRef": "_Measures.Sim SLA Breach %",
+              "nativeQueryRef": "Sim SLA Breach %"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Vehicle"
+                  }
+                },
+                "Property": "Target_VTAT_Min"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 0,
+        "x": 418.41076484825305,
         "y": 0
       },
       "nodes": [
@@ -19,7 +19,7 @@
             "height": 224,
             "width": 234
           },
-          "zIndex": 1
+          "zIndex": 2
         },
         {
           "location": {
@@ -32,7 +32,7 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 2
+          "zIndex": 3
         },
         {
           "location": {
@@ -45,7 +45,7 @@
             "height": 128,
             "width": 234
           },
-          "zIndex": 3
+          "zIndex": 4
         },
         {
           "location": {
@@ -58,7 +58,7 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 4
+          "zIndex": 5
         },
         {
           "location": {
@@ -71,7 +71,7 @@
             "height": 200,
             "width": 234
           },
-          "zIndex": 5
+          "zIndex": 6
         },
         {
           "location": {
@@ -84,7 +84,7 @@
             "height": 176,
             "width": 234
           },
-          "zIndex": 6
+          "zIndex": 7
         },
         {
           "location": {
@@ -97,7 +97,70 @@
             "height": 300,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 958.2835132000921,
+            "y": 335.55694946062516
+          },
+          "nodeIndex": "_Measures",
+          "nodeLineageTag": "0d5e9d48-7c00-4424-97ff-5404cca5c023",
+          "size": {
+            "height": 104,
+            "width": 234
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 1192.2835132000921,
+            "y": 323.55694946062516
+          },
+          "nodeIndex": "CG_Time_Intelligence",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1426.2835132000921,
+            "y": 323.55694946062516
+          },
+          "nodeIndex": "CG_Metric_Unit",
+          "size": {
+            "height": 128,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1660.2835132000921,
+            "y": 311.55694946062516
+          },
+          "nodeIndex": "FP_Breakdown_Dim",
+          "nodeLineageTag": "5da205c7-0314-4b83-b6cb-8b9ee26646e7",
+          "size": {
+            "height": 152,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1894.2835132000921,
+            "y": 275.55694946062516
+          },
+          "nodeIndex": "P_Target_VTAT_Min",
+          "nodeLineageTag": "6e4821eb-ca21-4e2e-86f9-e2af41b0ebff",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
         }
       ],
       "name": "All tables",

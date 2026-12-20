@@ -1,0 +1,347 @@
+table _Measures
+	lineageTag: 0d5e9d48-7c00-4424-97ff-5404cca5c023
+
+	measure 'Total Bookings' = COUNTROWS(Fact_Bookings)
+		formatString: #,##0
+		displayFolder: _Core Volume
+		lineageTag: 254ae379-9ab7-479b-b5d9-d17e517dae36
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Completed Bookings' = CALCULATE([Total Bookings], KEEPFILTERS(Fact_Bookings[Booking_Status] = "Completed"))
+		formatString: #,##0
+		displayFolder: _Core Volume
+		lineageTag: edc96af9-b176-47e2-be9a-9753220a3184
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Failed Bookings' = CALCULATE([Total Bookings], KEEPFILTERS(Fact_Bookings[Booking_Status] <> "Completed"))
+		formatString: #,##0
+		displayFolder: _Core Volume
+		lineageTag: 1655ec85-e6f0-498e-b3d8-2e681f3980b9
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Completion Rate %' = DIVIDE([Completed Bookings], [Total Bookings], 0)
+		formatString: 0.0%
+		displayFolder: _Core Volume
+		lineageTag: 80946794-89f6-4ebe-aaf0-4f10a3f006cc
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Failure Rate %' = DIVIDE([Failed Bookings], [Total Bookings], 0)
+		formatString: 0.0%
+		displayFolder: _Core Volume
+		lineageTag: 40b53176-4163-4509-abbf-9800b13a9665
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Assigned Bookings' = CALCULATE([Total Bookings], KEEPFILTERS(NOT(ISBLANK(Fact_Bookings[Avg_VTAT]))))
+		formatString: #,##0
+		displayFolder: _Core Volume
+		lineageTag: be9aac8c-c99a-4554-b2b3-bfa20db5e171
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Driver Cancels' = CALCULATE([Total Bookings], KEEPFILTERS(Fact_Bookings[Booking_Status] = "Cancelled by Driver"))
+		formatString: #,##0
+		displayFolder: _Cancellation
+		lineageTag: 3427a7f8-b4e1-45c1-91d7-9ee075ba7766
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Customer Cancels' = CALCULATE([Total Bookings], KEEPFILTERS(Fact_Bookings[Booking_Status] = "Cancelled by Customer"))
+		formatString: #,##0
+		displayFolder: _Cancellation
+		lineageTag: 3da836e3-98bf-48b8-89ec-a7433102d25d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'No Driver Found' = CALCULATE([Total Bookings], KEEPFILTERS(Fact_Bookings[Booking_Status] = "No Driver Found"))
+		formatString: #,##0
+		displayFolder: _Cancellation
+		lineageTag: 81abb26b-4f23-4133-b16c-b27f87c67f04
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Incomplete Rides' = CALCULATE([Total Bookings], KEEPFILTERS(Fact_Bookings[Booking_Status] = "Incomplete"))
+		formatString: #,##0
+		displayFolder: _Cancellation
+		lineageTag: 9c41ec85-98ab-4592-8dd4-6a0b45545183
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Supply Failure Rate %' = DIVIDE([No Driver Found] + [Driver Cancels], [Total Bookings], 0)
+		formatString: 0.0%
+		displayFolder: _Cancellation
+		lineageTag: d4b79864-6bf4-422a-ba0d-8b136ffebd7d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Supply Share of Failures %' = DIVIDE([No Driver Found] + [Driver Cancels], [Failed Bookings], 0)
+		formatString: 0.0%
+		displayFolder: _Cancellation
+		lineageTag: 74a3eb08-599f-46d0-825f-26a08c2e298c
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Customer Cancel % (Assigned)' = DIVIDE([Customer Cancels], [Assigned Bookings], 0)
+		formatString: 0.0%
+		displayFolder: _Cancellation
+		lineageTag: 5eaf04e9-4692-4811-abe6-3b946048fd00
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Avg VTAT (min)' = AVERAGE(Fact_Bookings[Avg_VTAT])
+		formatString: 0.00
+		displayFolder: _SLA & Wait
+		lineageTag: 9a2a04a7-3c01-46fe-be5a-224973cd2266
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median VTAT (min)' = MEDIAN(Fact_Bookings[Avg_VTAT])
+		formatString: 0.00
+		displayFolder: _SLA & Wait
+		lineageTag: 289571f2-3984-4a46-82a9-5fb700fa688a
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Avg CTAT (min)' = AVERAGE(Fact_Bookings[Avg_CTAT])
+		formatString: 0.00
+		displayFolder: _SLA & Wait
+		lineageTag: 648e41cc-2bd0-483b-8879-d460889e248f
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'SLA Breached Rides' = CALCULATE([Assigned Bookings], KEEPFILTERS(Fact_Bookings[Is_VTAT_Breach_Default] = 1))
+		formatString: #,##0
+		displayFolder: _SLA & Wait
+		lineageTag: 39f638a6-dd16-456f-9072-bcae8daabfed
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'SLA Breach % (Policy)' = DIVIDE([SLA Breached Rides], [Assigned Bookings], 0)
+		formatString: 0.0%
+		displayFolder: _SLA & Wait
+		lineageTag: bdf779cd-5a87-4498-9301-821112584f0d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Completed GMV (INR)' = CALCULATE(SUM(Fact_Bookings[Booking_Value_INR]), KEEPFILTERS(Fact_Bookings[Booking_Status] = "Completed"))
+		formatString: ₹#,##0
+		displayFolder: _Revenue
+		lineageTag: 9106bfff-cfbb-488b-a28a-dcaed525574b
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Avg Completed Fare (INR)' = DIVIDE([Completed GMV (INR)], [Completed Bookings], 0)
+		formatString: ₹#,##0
+		displayFolder: _Revenue
+		lineageTag: 0676862f-a763-4889-aaf9-50aad10621a6
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Estimated Lost GMV (INR)' = SUMX(VALUES(Dim_Vehicle[Vehicle_Type]), VAR _AvgFare = CALCULATE([Avg Completed Fare (INR)], ALL(Fact_Bookings[Booking_Status])) RETURN [Failed Bookings] * _AvgFare)
+		formatString: ₹#,##0
+		displayFolder: _Revenue
+		lineageTag: 21466d21-5769-4d18-bc67-8d8e8be1a03c
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Avg Driver Rating' = AVERAGE(Fact_Bookings[Driver_Rating])
+		formatString: 0.00
+		displayFolder: _Revenue
+		lineageTag: b23268f8-0494-45b0-8bb2-be8d1a13d0fb
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Distinct Customers' = COUNTROWS(Dim_Customer_Cohort)
+		formatString: #,##0
+		displayFolder: _Cohort
+		lineageTag: 2c13837e-40d0-4ce1-8c7b-fb7a1d14b0e1
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Repeat Customer Rate %' = DIVIDE(CALCULATE(COUNTROWS(Dim_Customer_Cohort), KEEPFILTERS(Dim_Customer_Cohort[Total_Attempts_2024] >= 2)), [Distinct Customers], 0)
+		formatString: 0.0%
+		displayFolder: _Cohort
+		lineageTag: 3a3255df-ad40-4eab-8f48-22bbdf7b091e
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Settled GMV (Settlement Date)' = CALCULATE([Completed GMV (INR)], USERELATIONSHIP(Dim_Date[Date], Fact_Bookings[Settlement_Date]))
+		formatString: ₹#,##0
+		displayFolder: _Role Playing
+		lineageTag: 61856ae2-a750-418d-b24e-3a8178719288
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'T+1 Settlement Gap (INR)' = [Completed GMV (INR)] - [Settled GMV (Settlement Date)]
+		formatString: ₹#,##0
+		displayFolder: _Role Playing
+		lineageTag: 7d1bb4db-5e6d-4b0f-8145-9c95fc1f761d
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Health Status Code' = VAR _F = [Failure Rate %] VAR _V = [Avg VTAT (min)] RETURN IF(ISBLANK(_F), BLANK(), IF(OR(_F > 0.39, _V > 9.0), 3, IF(OR(_F > 0.37, _V > 8.2), 2, 1)))
+		formatString: 0
+		displayFolder: _Guardrails
+		lineageTag: 33178c54-312b-4f11-ab7d-4800b8af9df2
+
+	measure 'Argues Back Verdict' =
+			
+			VAR _Total = [Total Bookings]
+			VAR _Failed = [Failed Bookings]
+			VAR _FailRate = DIVIDE(_Failed, _Total, 0)
+			VAR _SupplyShare = DIVIDE([No Driver Found] + [Driver Cancels], _Failed, 0)
+			VAR _CustShare = DIVIDE([Customer Cancels], _Failed, 0)
+			VAR _VTAT = [Avg VTAT (min)]
+			VAR _Lost = [Estimated Lost GMV (INR)]
+			VAR _Code =
+			    IF(ISBLANK(_FailRate), BLANK(),
+			        IF(_FailRate > 0.39 || _VTAT > 9.0, 3,
+			            IF(_FailRate > 0.37 || _VTAT > 8.2, 2, 1)))
+			VAR _StatusTxt =
+			    SWITCH(_Code, 3, "BREACHED — ACTION REQUIRED", 2, "WATCHLIST — APPROACHING SLA LIMIT", "HEALTHY — WITHIN GUARDRAILS")
+			VAR _Lever =
+			    IF(_SupplyShare >= 0.55,
+			        "PULL SUPPLY LEVER: Driver Cancels + No-Driver drive " & FORMAT(_SupplyShare, "0.0%") & " of failures. Target peak-hour driver incentives.",
+			        IF(_CustShare >= 0.25 && _VTAT > 8.5,
+			            "PULL PROMISE LEVER: Pickup wait (" & FORMAT(_VTAT, "0.0") & "m) drives customer drop-offs.",
+			            "PULL MIX / OPS LEVER: Balance vehicle tier availability & breakdown maintenance."))
+			RETURN
+			_StatusTxt & " | Failure Rate: " & FORMAT(_FailRate, "0.0%") &
+			" | Avg VTAT: " & FORMAT(_VTAT, "0.0") & "m | Est. Lost GMV: " &
+			FORMAT(_Lost, "₹#,##0,,""M""") & " — " & _Lever
+		displayFolder: _Guardrails
+		lineageTag: 846b3607-61bb-4745-b4cb-e599b7fb4124
+
+	measure 'SVG Status Pill' =
+			
+			VAR _Code = [Health Status Code]
+			VAR _Bg = SWITCH(_Code, 3, "%23FEF2F2", 2, "%23FFFBEB", "%23ECFDF5")
+			VAR _Border = SWITCH(_Code, 3, "%23DC2626", 2, "%23D97706", "%23059669")
+			VAR _Text = SWITCH(_Code, 3, "BREACHED", 2, "WATCH", "HEALTHY")
+			RETURN
+			IF(
+			    ISBLANK(_Code),
+			    BLANK(),
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='90' height='24'>" &
+			    "<rect x='1' y='2' width='88' height='20' rx='10' fill='" & _Bg & "' stroke='" & _Border & "' stroke-width='1.2'/>" &
+			    "<text x='45' y='15.5' font-family='Segoe UI, sans-serif' font-size='10' font-weight='700' fill='" & _Border & "' text-anchor='middle'>" & _Text & "</text>" &
+			    "</svg>"
+			)
+		displayFolder: _SVG Visuals
+		lineageTag: a90061a0-7cf5-42c3-afc0-850d2ee4eb14
+		dataCategory: ImageUrl
+
+	measure 'SVG Monthly Failure Sparkline' = ```
+			
+			VAR _Months =
+			    ADDCOLUMNS(
+			        VALUES(Dim_Date[Year_Month_Sort]),
+			        "@Val", [Failure Rate %]
+			    )
+			VAR _CleanMonths = FILTER(_Months, NOT(ISBLANK([@Val])))
+			VAR _Count = COUNTROWS(_CleanMonths)
+			VAR _MinVal = MINX(_CleanMonths, [@Val]) * 0.95
+			VAR _MaxVal = MAXX(_CleanMonths, [@Val]) * 1.05
+			VAR _Range = MAX(0.01, _MaxVal - _MinVal)
+			VAR _MinX = MINX(_CleanMonths, Dim_Date[Year_Month_Sort])
+			VAR _MaxX = MAXX(_CleanMonths, Dim_Date[Year_Month_Sort])
+			VAR _RangeX = MAX(1, _MaxX - _MinX)
+			VAR _Points =
+			    CONCATENATEX(
+			        _CleanMonths,
+			        VAR _X = ROUND(DIVIDE(Dim_Date[Year_Month_Sort] - _MinX, _RangeX, 0) * 100 + 5, 1)
+			        VAR _Y = ROUND(24 - (DIVIDE([@Val] - _MinVal, _Range, 0) * 18 + 3), 1)
+			        RETURN _X & "," & _Y,
+			        " ",
+			        Dim_Date[Year_Month_Sort], ASC
+			    )
+			VAR _Stroke = IF([Health Status Code] = 3, "%23DC2626", "%231A73E8")
+			RETURN
+			IF(
+			    _Count < 2,
+			    BLANK(),
+			    "data:image/svg+xml;utf8," &
+			    "<svg xmlns='http://www.w3.org/2000/svg' width='110' height='28'>" &
+			    "<polyline fill='none' stroke='" & _Stroke & "' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' points='" & _Points & "'/>" &
+			    "</svg>"
+			)
+			
+			```
+		displayFolder: _SVG Visuals
+		lineageTag: 36080a27-0bdf-44dc-a4fe-a3bd1c05156f
+		dataCategory: ImageUrl
+
+	measure 'Sim SLA Breached Rides' = VAR _T = [P_Target_VTAT_Min Value] RETURN CALCULATE([Assigned Bookings], Fact_Bookings[Avg_VTAT] > _T)
+		formatString: #,##0
+		displayFolder: _What-If Simulation
+		lineageTag: d2c5cf5e-1e34-4e1f-a40d-381b57c090e2
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Sim SLA Breach %' = DIVIDE([Sim SLA Breached Rides], [Assigned Bookings], 0)
+		formatString: 0.0%
+		displayFolder: _What-If Simulation
+		lineageTag: 4c3607e4-0289-4de5-8d55-27cbca6e9f74
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Evening Peak Supply Failure Rate %' =
+			
+			VAR _Denom =
+			    CALCULATE(
+			        [Total Bookings],
+			        KEEPFILTERS(Dim_Time_Slot[Hour_Of_Day] >= 17 && Dim_Time_Slot[Hour_Of_Day] <= 21)
+			    )
+			VAR _Num =
+			    CALCULATE(
+			        [No Driver Found] + [Driver Cancels],
+			        KEEPFILTERS(Dim_Time_Slot[Hour_Of_Day] >= 17 && Dim_Time_Slot[Hour_Of_Day] <= 21)
+			    )
+			RETURN DIVIDE(_Num, _Denom, 0)
+		formatString: 0.00%
+		displayFolder: _Audit
+		lineageTag: 01d55916-4660-4deb-a42c-63b4ab4e40f8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Customer Cancel % (Excl NDF & Inc)' =
+			
+			VAR _Denom =
+			    CALCULATE(
+			        [Total Bookings],
+			        KEEPFILTERS(Fact_Bookings[Booking_Status] IN {"Completed", "Cancelled by Driver", "Cancelled by Customer"})
+			    )
+			RETURN DIVIDE([Customer Cancels], _Denom, 0)
+		formatString: 0.00%
+		displayFolder: _Audit
+		lineageTag: cbf86301-39fd-4850-bf92-e04926f7c5c0
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column Column1
+		dataType: string
+		isHidden
+		lineageTag: d25d9432-acc6-45b8-81a3-753862e6ea58
+		summarizeBy: none
+		sourceColumn: Column1
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"Column1", type text}})
+				in
+				    #"Changed Type"
+
+	annotation PBI_ResultType = Table
+

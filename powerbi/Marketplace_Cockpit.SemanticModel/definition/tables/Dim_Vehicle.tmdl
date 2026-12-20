@@ -7,6 +7,8 @@ table Dim_Vehicle
 		summarizeBy: none
 		sourceColumn: Vehicle_Type
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Vehicle_Tier
@@ -15,6 +17,8 @@ table Dim_Vehicle
 		summarizeBy: none
 		sourceColumn: Vehicle_Tier
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Target_VTAT_Min
@@ -22,6 +26,8 @@ table Dim_Vehicle
 		lineageTag: 79862366-700a-45e7-bbcc-5079c6866492
 		summarizeBy: none
 		sourceColumn: Target_VTAT_Min
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -34,6 +40,8 @@ table Dim_Vehicle
 		summarizeBy: none
 		sourceColumn: Base_Fare_INR
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
@@ -43,6 +51,8 @@ table Dim_Vehicle
 		lineageTag: dd9f97cc-5f8e-4b85-aca9-9eaa60b045e9
 		summarizeBy: none
 		sourceColumn: Surge_Cap_Mult
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

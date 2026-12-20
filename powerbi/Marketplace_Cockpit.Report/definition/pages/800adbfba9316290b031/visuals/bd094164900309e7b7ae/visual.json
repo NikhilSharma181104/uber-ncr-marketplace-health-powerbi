@@ -1,0 +1,52 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "bd094164900309e7b7ae",
+  "position": {
+    "x": 960,
+    "y": 267.5,
+    "z": 4000,
+    "height": 122.5,
+    "width": 960,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sim SLA Breached Rides"
+                }
+              },
+              "queryRef": "_Measures.Sim SLA Breached Rides",
+              "nativeQueryRef": "Sim SLA Breached Rides"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Sim SLA Breach %"
+                }
+              },
+              "queryRef": "_Measures.Sim SLA Breach %",
+              "nativeQueryRef": "Sim SLA Breach %"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

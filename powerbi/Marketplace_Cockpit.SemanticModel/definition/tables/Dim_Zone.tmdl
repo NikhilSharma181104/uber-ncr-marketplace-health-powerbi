@@ -7,6 +7,8 @@ table Dim_Zone
 		summarizeBy: none
 		sourceColumn: Pickup_Location
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column NCR_Region
@@ -14,6 +16,8 @@ table Dim_Zone
 		lineageTag: 50dd285e-0408-4007-bb91-8206983f9f51
 		summarizeBy: none
 		sourceColumn: NCR_Region
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -23,6 +27,8 @@ table Dim_Zone
 		summarizeBy: none
 		sourceColumn: Manager_Name
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Manager_Email
@@ -30,6 +36,8 @@ table Dim_Zone
 		lineageTag: 56aceed5-a716-4647-b66c-5eff832356cd
 		summarizeBy: none
 		sourceColumn: Manager_Email
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

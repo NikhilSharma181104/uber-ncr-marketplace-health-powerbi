@@ -1,0 +1,37 @@
+table CG_Metric_Unit
+	lineageTag: 646f5795-0c7b-4210-b10e-fa9d62ccb8a5
+
+	calculationGroup
+		precedence: 10
+
+		calculationItem Actual = SELECTEDMEASURE()
+
+		calculationItem '% of Visible Total' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), DIVIDE(SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), ALLSELECTED(Dim_Zone), ALLSELECTED(Dim_Vehicle), ALLSELECTED(Dim_Time_Slot))))
+
+			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASUREFORMATSTRING(), "0.0%")
+
+		calculationItem 'Index (NCR Avg = 100)' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), DIVIDE(SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), ALLSELECTED(Dim_Zone), ALLSELECTED(Dim_Vehicle))) * 100)
+
+			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASUREFORMATSTRING(), "0.0")
+
+	column 'Display Mode'
+		dataType: string
+		lineageTag: d660b90c-d275-463b-af7e-ba3d767361b5
+		summarizeBy: none
+		sourceColumn: Name
+		sortByColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ordinal
+		dataType: int64
+		formatString: 0
+		lineageTag: 7ce4b83f-fe96-4051-8bb0-e3cb1fa20e97
+		summarizeBy: sum
+		sourceColumn: Ordinal
+
+		annotation SummarizationSetBy = Automatic
+
+	partition CG_Metric_Unit = calculationGroup
+		mode: import
+

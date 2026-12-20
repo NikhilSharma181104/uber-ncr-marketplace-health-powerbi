@@ -1,0 +1,136 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "34ec2b0071408a0da00c",
+  "position": {
+    "x": 0,
+    "y": 40,
+    "z": 1000,
+    "height": 1040,
+    "width": 1117.5,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Booking_ID"
+                }
+              },
+              "queryRef": "Fact_Bookings.Booking_ID",
+              "nativeQueryRef": "Booking_ID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Booking_Date"
+                }
+              },
+              "queryRef": "Fact_Bookings.Booking_Date",
+              "nativeQueryRef": "Booking_Date"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Booking_Time"
+                }
+              },
+              "queryRef": "Fact_Bookings.Booking_Time",
+              "nativeQueryRef": "Booking_Time"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Booking_Status"
+                }
+              },
+              "queryRef": "Fact_Bookings.Booking_Status",
+              "nativeQueryRef": "Booking_Status"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Vehicle_Type"
+                }
+              },
+              "queryRef": "Fact_Bookings.Vehicle_Type",
+              "nativeQueryRef": "Vehicle_Type"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Avg_VTAT"
+                }
+              },
+              "queryRef": "Fact_Bookings.Avg_VTAT",
+              "nativeQueryRef": "Avg_VTAT"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Booking_Value_INR"
+                }
+              },
+              "queryRef": "Fact_Bookings.Booking_Value_INR",
+              "nativeQueryRef": "Booking_Value_INR"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Fact_Bookings"
+                    }
+                  },
+                  "Property": "Failure_Reason"
+                }
+              },
+              "queryRef": "Fact_Bookings.Failure_Reason",
+              "nativeQueryRef": "Failure_Reason"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "d2df408bb6636e00c58b",
+  "position": {
+    "x": 960,
+    "y": 177.5,
+    "z": 3000,
+    "height": 90,
+    "width": 960,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "slicer",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "P_Target_VTAT_Min"
+                    }
+                  },
+                  "Property": "P_Target_VTAT_Min"
+                }
+              },
+              "queryRef": "P_Target_VTAT_Min.P_Target_VTAT_Min",
+              "nativeQueryRef": "P_Target_VTAT_Min",
+              "active": true
+            }
+          ]
+        }
+      }
+    },
+    "objects": {
+      "data": [
+        {
+          "properties": {
+            "mode": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Single'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

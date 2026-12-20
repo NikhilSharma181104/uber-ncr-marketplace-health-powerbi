@@ -7,6 +7,8 @@ table Dim_Payment
 		summarizeBy: none
 		sourceColumn: Payment_Method
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Payment_Group
@@ -14,6 +16,8 @@ table Dim_Payment
 		lineageTag: c4ea5fb9-902a-4166-9231-d0702a343921
 		summarizeBy: none
 		sourceColumn: Payment_Group
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

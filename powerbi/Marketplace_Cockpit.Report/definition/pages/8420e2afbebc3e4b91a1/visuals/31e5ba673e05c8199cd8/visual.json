@@ -1,0 +1,71 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "31e5ba673e05c8199cd8",
+  "position": {
+    "x": 245,
+    "y": 710,
+    "z": 9000,
+    "height": 370,
+    "width": 1675,
+    "tabOrder": 9000
+  },
+  "visual": {
+    "visualType": "clusteredColumnChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Date"
+                    }
+                  },
+                  "Property": "Month_Short"
+                }
+              },
+              "queryRef": "Dim_Date.Month_Short",
+              "nativeQueryRef": "Month_Short",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Completed GMV (INR)"
+                }
+              },
+              "queryRef": "_Measures.Completed GMV (INR)",
+              "nativeQueryRef": "Completed GMV (INR)"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Settled GMV (Settlement Date)"
+                }
+              },
+              "queryRef": "_Measures.Settled GMV (Settlement Date)",
+              "nativeQueryRef": "Settled GMV (Settlement Date)"
+            }
+          ]
+        }
+      }
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

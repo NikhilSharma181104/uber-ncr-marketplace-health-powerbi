@@ -7,11 +7,12 @@ table Fact_Bookings
 		summarizeBy: none
 		sourceColumn: Booking_ID
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Customer_ID
 		dataType: string
-		isHidden
 		lineageTag: 1444dbc8-8dce-4fe7-aa19-f9830342ed3f
 		summarizeBy: none
 		sourceColumn: Customer_ID
@@ -27,13 +28,14 @@ table Fact_Bookings
 		summarizeBy: none
 		sourceColumn: Booking_Date
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
 
 	column Settlement_Date
 		dataType: dateTime
-		isHidden
 		formatString: Long Date
 		lineageTag: 512a1b61-0c58-46aa-9fa0-ecb30b0a9939
 		summarizeBy: none
@@ -52,13 +54,14 @@ table Fact_Bookings
 		summarizeBy: none
 		sourceColumn: Booking_Time
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Time
 
 	column Hour_Of_Day
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: dbd41237-6e7b-4a85-82b6-09e6bfc1cc1e
 		summarizeBy: none
@@ -75,6 +78,8 @@ table Fact_Bookings
 		summarizeBy: none
 		sourceColumn: Booking_Timestamp
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Booking_Status
@@ -82,6 +87,8 @@ table Fact_Bookings
 		lineageTag: 6176fc0f-f961-43b9-be0d-1780655764ce
 		summarizeBy: none
 		sourceColumn: Booking_Status
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -91,11 +98,12 @@ table Fact_Bookings
 		summarizeBy: none
 		sourceColumn: Failure_Reason
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Vehicle_Type
 		dataType: string
-		isHidden
 		lineageTag: 6e9f3670-c9a3-4b3c-b469-b8261bbb9234
 		summarizeBy: none
 		sourceColumn: Vehicle_Type
@@ -106,7 +114,6 @@ table Fact_Bookings
 
 	column Pickup_Location
 		dataType: string
-		isHidden
 		lineageTag: 04a71e95-379d-430d-af57-0da54b85401d
 		summarizeBy: none
 		sourceColumn: Pickup_Location
@@ -121,11 +128,12 @@ table Fact_Bookings
 		summarizeBy: none
 		sourceColumn: Drop_Location
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Payment_Method
 		dataType: string
-		isHidden
 		lineageTag: 21060696-b1ad-4540-a703-8ae9a6195c3f
 		summarizeBy: none
 		sourceColumn: Payment_Method
@@ -140,6 +148,8 @@ table Fact_Bookings
 		summarizeBy: sum
 		sourceColumn: Avg_VTAT
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -149,6 +159,8 @@ table Fact_Bookings
 		lineageTag: 561b210a-4099-45d1-8626-36a10cc93c7d
 		summarizeBy: sum
 		sourceColumn: Avg_CTAT
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -160,6 +172,8 @@ table Fact_Bookings
 		summarizeBy: none
 		sourceColumn: VTAT_Band
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Target_VTAT_Min
@@ -167,6 +181,8 @@ table Fact_Bookings
 		lineageTag: d228b518-2229-4243-8bdb-328e25f1528a
 		summarizeBy: sum
 		sourceColumn: Target_VTAT_Min
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -179,6 +195,8 @@ table Fact_Bookings
 		summarizeBy: sum
 		sourceColumn: Booking_Value_INR
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"currencyCulture":"en-IN"}
@@ -188,6 +206,8 @@ table Fact_Bookings
 		lineageTag: 8e797e17-6531-42f1-bee1-da452568ea53
 		summarizeBy: sum
 		sourceColumn: Ride_Distance_KM
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -199,6 +219,8 @@ table Fact_Bookings
 		summarizeBy: sum
 		sourceColumn: Driver_Rating
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
@@ -208,6 +230,8 @@ table Fact_Bookings
 		lineageTag: dd7559fa-5f95-4990-96fa-4ccfa70da1cb
 		summarizeBy: sum
 		sourceColumn: Customer_Rating
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -220,6 +244,8 @@ table Fact_Bookings
 		summarizeBy: sum
 		sourceColumn: Is_Completed
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Is_Failed_Booking
@@ -228,6 +254,8 @@ table Fact_Bookings
 		lineageTag: 0e1e2d29-93c7-45d1-846e-2f4125de0e07
 		summarizeBy: sum
 		sourceColumn: Is_Failed_Booking
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 
@@ -238,6 +266,8 @@ table Fact_Bookings
 		summarizeBy: sum
 		sourceColumn: Is_Supply_Failure
 
+		changedProperty = IsHidden
+
 		annotation SummarizationSetBy = Automatic
 
 	column Is_VTAT_Breach_Default
@@ -246,6 +276,8 @@ table Fact_Bookings
 		lineageTag: 5e1631ad-5e1e-48d1-8c13-9c0977e55910
 		summarizeBy: sum
 		sourceColumn: Is_VTAT_Breach_Default
+
+		changedProperty = IsHidden
 
 		annotation SummarizationSetBy = Automatic
 

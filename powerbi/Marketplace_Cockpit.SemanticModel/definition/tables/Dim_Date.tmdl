@@ -39,7 +39,6 @@ table Dim_Date
 
 	column Month_Num
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: ee6c8884-8e75-4479-9583-7fee5043b11c
 		summarizeBy: none
@@ -77,7 +76,6 @@ table Dim_Date
 
 	column Year_Month_Sort
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: a4487874-e16b-4127-90d4-bfc37a137f2c
 		summarizeBy: none
@@ -102,7 +100,6 @@ table Dim_Date
 
 	column Day_Of_Week_Num
 		dataType: int64
-		isHidden
 		formatString: 0
 		lineageTag: bd486fce-eb95-4f72-99a7-eb84e5b7c105
 		summarizeBy: none

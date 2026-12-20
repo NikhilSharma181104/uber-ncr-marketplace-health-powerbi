@@ -1,0 +1,52 @@
+table FP_Breakdown_Dim
+	lineageTag: 5da205c7-0314-4b83-b6cb-8b9ee26646e7
+
+	column FP_Breakdown_Dim
+		lineageTag: baf894a2-3fe3-4f80-9d7a-809ea2c6e8b1
+		summarizeBy: none
+		sourceColumn: [Value1]
+		sortByColumn: 'FP_Breakdown_Dim Order'
+
+		relatedColumnDetails
+			groupByColumn: 'FP_Breakdown_Dim Fields'
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FP_Breakdown_Dim Fields'
+		isHidden
+		lineageTag: 3baaf0c6-da61-4365-9f9a-964c65113e0e
+		summarizeBy: none
+		sourceColumn: [Value2]
+		sortByColumn: 'FP_Breakdown_Dim Order'
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 3,
+				  "kind": 2
+				}
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'FP_Breakdown_Dim Order'
+		isHidden
+		formatString: 0
+		lineageTag: 49884653-1768-46be-b3cc-143fd0514ecb
+		summarizeBy: sum
+		sourceColumn: [Value3]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition FP_Breakdown_Dim = calculated
+		mode: import
+		source =
+				{
+				    ("Vehicle_Type", NAMEOF('Dim_Vehicle'[Vehicle_Type]), 0),
+				    ("NCR_Region", NAMEOF('Dim_Zone'[NCR_Region]), 1),
+				    ("Pickup_Location", NAMEOF('Dim_Zone'[Pickup_Location]), 2),
+				    ("Day_Period", NAMEOF('Dim_Time_Slot'[Day_Period]), 3),
+				    ("Payment_Method", NAMEOF('Dim_Payment'[Payment_Method]), 4),
+				    ("Customer_Frequency_Tier", NAMEOF('Dim_Customer_Cohort'[Customer_Frequency_Tier]), 5)
+				}
+
+	annotation PBI_Id = 5d851a9fc9f94169a83431214f9fd5cc
+
