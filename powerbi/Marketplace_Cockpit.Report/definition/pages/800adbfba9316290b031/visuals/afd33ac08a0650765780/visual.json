@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "afd33ac08a0650765780",
   "position": {
-    "x": 480,
-    "y": 837.5,
-    "z": 8000,
-    "height": 74,
-    "width": 242,
-    "tabOrder": 8000
+    "x": 900.24326691992871,
+    "y": 20.094261936049058,
+    "z": 9000,
+    "height": 65,
+    "width": 150,
+    "tabOrder": 9000
   },
   "visual": {
     "visualType": "slicer",
@@ -47,6 +47,26 @@
             }
           }
         }
+      ],
+      "general": [
+        {
+          "properties": {}
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Year_Month'"
+                }
+              }
+            }
+          }
+        }
       ]
     },
     "syncGroup": {
@@ -55,23 +75,5 @@
       "filterChanges": true
     },
     "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "fbb766d2b71030c9b385",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Dim_Date"
-              }
-            },
-            "Property": "Year_Month"
-          }
-        },
-        "type": "Categorical"
-      }
-    ]
   }
 }

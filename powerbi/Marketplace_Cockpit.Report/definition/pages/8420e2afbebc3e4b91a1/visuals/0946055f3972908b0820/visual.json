@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "0946055f3972908b0820",
   "position": {
-    "x": 0,
-    "y": 122,
-    "z": 1000,
-    "height": 48,
-    "width": 1920,
-    "tabOrder": 1000
+    "x": 894.61538461538464,
+    "y": 100.76923076923076,
+    "z": 4000,
+    "height": 23.846153846153847,
+    "width": 369.23076923076923,
+    "tabOrder": 4000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,13 +19,14 @@
               {
                 "textRuns": [
                   {
-                    "value": "Owner: VP Marketplace Ops | Guardrails: Failure <= 37.0% | Avg VTAT <= 8.2m",
+                    "value": "Owner: VP Marketplace Ops   ",
                     "textStyle": {
-                      "fontSize": "24pt"
+                      "fontWeight": "bold",
+                      "fontSize": "11pt"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "right"
               }
             ]
           }

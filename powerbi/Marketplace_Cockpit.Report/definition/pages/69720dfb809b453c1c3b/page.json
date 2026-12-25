@@ -1,10 +1,10 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.2.0/schema.json",
   "name": "69720dfb809b453c1c3b",
-  "displayName": "02_Cancellation_Forensics",
+  "displayName": "Forensics",
   "displayOption": "FitToPage",
-  "height": 1080,
-  "width": 1920,
+  "height": 720,
+  "width": 1280,
   "filterConfig": {
     "filters": [
       {

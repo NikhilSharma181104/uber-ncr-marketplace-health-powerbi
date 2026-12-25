@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "e642bca0411ede1197c6",
   "position": {
-    "x": 0,
-    "y": 122.22222222222221,
-    "z": 1000,
-    "height": 55.555555555555557,
-    "width": 1920,
-    "tabOrder": 1000
+    "x": 898.18181818181813,
+    "y": 99.090909090909079,
+    "z": 2000,
+    "height": 25.454545454545453,
+    "width": 366.36363636363632,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,78 @@
               {
                 "textRuns": [
                   {
-                    "value": "Owner: Dispatch & Fleet Ops | Guardrail: Supply Failure Share < 55%",
+                    "value": "Owner: Dispatch & Fleet Ops | Supply < 55%   ",
                     "textStyle": {
-                      "fontSize": "28pt"
+                      "fontWeight": "bold",
+                      "fontSize": "11pt"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "right"
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'right'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "3D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Info'"
+                }
+              }
+            }
           }
         }
       ]

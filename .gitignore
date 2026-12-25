@@ -21,3 +21,6 @@ powerbi/**/.pbi/localSettings.json
 powerbi/**/cache.abf
 .DS_Store
 Thumbs.db
+
+#.md
+DESIGN.md

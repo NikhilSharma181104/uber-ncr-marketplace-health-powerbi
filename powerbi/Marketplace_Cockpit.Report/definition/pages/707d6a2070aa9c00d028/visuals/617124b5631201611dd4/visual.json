@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "617124b5631201611dd4",
   "position": {
-    "x": 0,
-    "y": 0,
+    "x": 8.5714285714285712,
+    "y": 8.5714285714285712,
     "z": 0,
-    "height": 53.333333333333329,
-    "width": 400,
+    "height": 80,
+    "width": 130,
     "tabOrder": 0
   },
   "visual": {
@@ -28,34 +28,6 @@
               },
               "queryRef": "_Measures.Total Bookings",
               "nativeQueryRef": "Total Bookings"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Failure Rate %"
-                }
-              },
-              "queryRef": "_Measures.Failure Rate %",
-              "nativeQueryRef": "Failure Rate %"
-            },
-            {
-              "field": {
-                "Measure": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "_Measures"
-                    }
-                  },
-                  "Property": "Avg VTAT (min)"
-                }
-              },
-              "queryRef": "_Measures.Avg VTAT (min)",
-              "nativeQueryRef": "Avg VTAT (min)"
             }
           ]
         }
@@ -85,6 +57,55 @@
               "expr": {
                 "Literal": {
                   "Value": "8D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "layout": [
+        {
+          "properties": {
+            "backgroundShow": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "backgroundFillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "fillCustom": [
+        {
+          "properties": {
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
                 }
               }
             }

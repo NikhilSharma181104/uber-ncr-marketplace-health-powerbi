@@ -9,15 +9,21 @@
   },
   "explorationState": {
     "version": "1.3",
-    "activeSection": "800adbfba9316290b031",
+    "activeSection": "8420e2afbebc3e4b91a1",
     "sections": {
-      "800adbfba9316290b031": {
+      "8420e2afbebc3e4b91a1": {
         "visualContainers": {
-          "a7fb8da41a02152e9c96": {
+          "0946055f3972908b0820": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "0a8ac65e00ba5cb34a3b": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "eba5e0f1dd5c004982e7",
+                  "name": "37040f9454752bc43000",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -26,7 +32,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Argues Back Verdict"
+                      "Property": "Completion Rate %"
                     }
                   },
                   "howCreated": 0
@@ -38,75 +44,11 @@
               "objects": {}
             }
           },
-          "6d39185768e83c530100": {
-            "singleVisual": {
-              "visualType": "textbox",
-              "objects": {}
-            }
-          },
-          "313e03dd3cc4b49a34c8": {
+          "0e1a90cd6e5e0e2809d1": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "dd38c5e8391c34da00ee",
-                  "type": "Categorical",
-                  "filter": {
-                    "Version": 2,
-                    "From": [
-                      {
-                        "Name": "f",
-                        "Entity": "Fact_Bookings",
-                        "Type": 0
-                      }
-                    ],
-                    "Where": [
-                      {
-                        "Condition": {
-                          "Not": {
-                            "Expression": {
-                              "In": {
-                                "Expressions": [
-                                  {
-                                    "Column": {
-                                      "Expression": {
-                                        "SourceRef": {
-                                          "Source": "f"
-                                        }
-                                      },
-                                      "Property": "VTAT_Band"
-                                    }
-                                  }
-                                ],
-                                "Values": [
-                                  [
-                                    {
-                                      "Literal": {
-                                        "Value": "'No Driver Assigned'"
-                                      }
-                                    }
-                                  ]
-                                ]
-                              }
-                            }
-                          }
-                        }
-                      }
-                    ]
-                  },
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Fact_Bookings"
-                        }
-                      },
-                      "Property": "VTAT_Band"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "e3ffe1c8e6a58b87388d",
+                  "name": "c0654c4fa004921dde23",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -115,22 +57,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Assigned Bookings"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "e25ee0a16317b0900aa2",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Customer Cancel % (Assigned)"
+                      "Property": "Completed GMV (INR)"
                     }
                   },
                   "howCreated": 0
@@ -138,53 +65,36 @@
               ]
             },
             "singleVisual": {
-              "visualType": "lineClusteredColumnComboChart",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Fact_Bookings"
-                        }
-                      },
-                      "Property": "VTAT_Band"
-                    }
-                  }
-                }
-              ],
-              "activeProjections": {
-                "Category": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Fact_Bookings"
-                        }
-                      },
-                      "Property": "VTAT_Band"
-                    }
-                  }
-                ]
-              }
+              "visualType": "cardVisual",
+              "objects": {}
             }
           },
-          "d2df408bb6636e00c58b": {
+          "1cd6d98a48d4aed4e6c6": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "1f40cf0fb19cdee58922": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "207c96b0e449b901056a": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "c10056385c543462c0cc",
-                  "type": "Advanced",
+                  "name": "0c22e8db5914ce6d990c",
+                  "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "P_Target_VTAT_Min"
+                          "Entity": "CG_Time_Intelligence"
                         }
                       },
-                      "Property": "P_Target_VTAT_Min"
+                      "Property": "Time Calc"
                     }
                   },
                   "howCreated": 0
@@ -201,7 +111,7 @@
                         "mode": {
                           "expr": {
                             "Literal": {
-                              "Value": "'Single'"
+                              "Value": "'Dropdown'"
                             }
                           }
                         }
@@ -216,115 +126,36 @@
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "P_Target_VTAT_Min"
+                          "Entity": "CG_Time_Intelligence"
                         }
                       },
-                      "Property": "P_Target_VTAT_Min"
+                      "Property": "Time Calc"
                     }
                   }
                 ]
               }
             }
           },
-          "bd094164900309e7b7ae": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "106271c55594b71ea5c0",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Sim SLA Breached Rides"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "097a4bf4aa406500143c",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Sim SLA Breach %"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
+          "2b126133841a029b60da": {
             "singleVisual": {
-              "visualType": "cardVisual",
+              "visualType": "actionButton",
               "objects": {}
             }
           },
-          "42f13991036c0a09ebe2": {
+          "2dc073eea18654a738a1": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "277fed7c26bd0c7a43dd",
+                  "name": "b032bb14a096ada921dc",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Dim_Vehicle"
+                          "Entity": "CG_Metric_Unit"
                         }
                       },
-                      "Property": "Vehicle_Type"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "8aa92d9b00de7205b807",
-                  "type": "Advanced",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Vehicle"
-                        }
-                      },
-                      "Property": "Target_VTAT_Min"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "170ab4982a82b187db65",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Avg VTAT (min)"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "891e7082c27965ccb710",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Sim SLA Breach %"
+                      "Property": "Display Mode"
                     }
                   },
                   "howCreated": 0
@@ -332,141 +163,60 @@
               ]
             },
             "singleVisual": {
-              "visualType": "tableEx",
-              "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Vehicle"
+              "visualType": "slicer",
+              "objects": {
+                "merge": {
+                  "data": [
+                    {
+                      "properties": {
+                        "mode": {
+                          "expr": {
+                            "Literal": {
+                              "Value": "'Dropdown'"
+                            }
+                          }
                         }
-                      },
-                      "Property": "Target_VTAT_Min"
+                      }
                     }
-                  }
+                  ]
                 }
-              ]
-            }
-          },
-          "56f55eed5d263940cb2a": {
-            "filters": {
-              "byExpr": [
-                {
-                  "name": "7036df1c6e7720a9b705",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Zone"
-                        }
-                      },
-                      "Property": "NCR_Region"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "e3d41368871701087acd",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Zone"
-                        }
-                      },
-                      "Property": "Pickup_Location"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "86d66b16d7105a04b796",
-                  "type": "Categorical",
-                  "expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Time_Slot"
-                        }
-                      },
-                      "Property": "Day_Period"
-                    }
-                  },
-                  "howCreated": 0
-                },
-                {
-                  "name": "e9a3755a56419b0e8cc7",
-                  "type": "Advanced",
-                  "expression": {
-                    "Measure": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "_Measures"
-                        }
-                      },
-                      "Property": "Failure Rate %"
-                    }
-                  },
-                  "howCreated": 0
-                }
-              ]
-            },
-            "singleVisual": {
-              "visualType": "pivotTable",
-              "objects": {},
+              },
               "activeProjections": {
-                "Rows": [
+                "Values": [
                   {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Dim_Zone"
+                          "Entity": "CG_Metric_Unit"
                         }
                       },
-                      "Property": "NCR_Region"
-                    }
-                  }
-                ],
-                "Columns": [
-                  {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Time_Slot"
-                        }
-                      },
-                      "Property": "Day_Period"
+                      "Property": "Display Mode"
                     }
                   }
                 ]
               }
             }
           },
-          "eb223d3cc179c94bca08": {
+          "31e5ba673e05c8199cd8": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "31569e08a8d08c6394e6",
+                  "name": "2196a633010689c4027c",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Dim_Time_Slot"
+                          "Entity": "Dim_Date"
                         }
                       },
-                      "Property": "Hour_Label"
+                      "Property": "Month_Short"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "8cb3df477254a6002182",
+                  "name": "4f75c653127b5b51d255",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -475,13 +225,13 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Total Bookings"
+                      "Property": "Completed GMV (INR)"
                     }
                   },
                   "howCreated": 0
                 },
                 {
-                  "name": "e0feab50087c8a90a782",
+                  "name": "e3d9e34fc13340cd58e2",
                   "type": "Advanced",
                   "expression": {
                     "Measure": {
@@ -490,7 +240,7 @@
                           "Entity": "_Measures"
                         }
                       },
-                      "Property": "Supply Failure Rate %"
+                      "Property": "Settled GMV (Settlement Date)"
                     }
                   },
                   "howCreated": 0
@@ -498,44 +248,29 @@
               ]
             },
             "singleVisual": {
-              "visualType": "lineClusteredColumnComboChart",
+              "visualType": "clusteredColumnChart",
               "objects": {},
-              "orderBy": [
-                {
-                  "Direction": 1,
-                  "Expression": {
-                    "Column": {
-                      "Expression": {
-                        "SourceRef": {
-                          "Entity": "Dim_Time_Slot"
-                        }
-                      },
-                      "Property": "Hour_Label"
-                    }
-                  }
-                }
-              ],
               "activeProjections": {
                 "Category": [
                   {
                     "Column": {
                       "Expression": {
                         "SourceRef": {
-                          "Entity": "Dim_Time_Slot"
+                          "Entity": "Dim_Date"
                         }
                       },
-                      "Property": "Hour_Label"
+                      "Property": "Month_Short"
                     }
                   }
                 ]
               }
             }
           },
-          "afd33ac08a0650765780": {
+          "4b11a9c0e7d371aca06d": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "25969f182404c80ad016",
+                  "name": "6dda9ec0ca0b1e1150c3",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -586,11 +321,11 @@
               }
             }
           },
-          "dd95398b566945d43294": {
+          "515737caa0ad851e2e82": {
             "filters": {
               "byExpr": [
                 {
-                  "name": "3aa6e668acd3d8000157",
+                  "name": "c0e05e9100b0300e17c7",
                   "type": "Categorical",
                   "expression": {
                     "Column": {
@@ -616,7 +351,7 @@
                         "mode": {
                           "expr": {
                             "Literal": {
-                              "Value": "'Basic'"
+                              "Value": "'Dropdown'"
                             }
                           }
                         }
@@ -641,7 +376,400 @@
               }
             }
           },
-          "fd1852b663082066c00d": {
+          "5db4107b78a45ce208a6": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "64896bae076b18e5b658": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "f48566f4dc39c1e0b064",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Date"
+                        }
+                      },
+                      "Property": "Month_Short"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4512302f59b9c0903060",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Completed Bookings"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "156322dd1ca2ac0d99a6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Failed Bookings"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "89208eb1890ad8d37a03",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Failure Rate %"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "lineStackedColumnComboChart",
+              "objects": {},
+              "activeProjections": {
+                "Category": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Date"
+                        }
+                      },
+                      "Property": "Month_Short"
+                    }
+                  }
+                ]
+              }
+            }
+          },
+          "9d179a3528ddb2c55a07": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "c49e7121222ad03bc790": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "1732b8c0bee60d09088a",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Argues Back Verdict"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "cba48b33959353b5aebe": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "da62dfadc4025a9545e8": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "180aded069630c087a39",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Total Bookings"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "dd9ccff12cd008260568": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "328f43cf298a588852d7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Estimated Lost GMV (INR)"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "e2e31bb02ea8c26bceac": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "7dd06dd0b92002057c83",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Failure Rate %"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "cardVisual",
+              "objects": {}
+            }
+          },
+          "f0fb2dfee4ada0c49b85": {
+            "filters": {
+              "byExpr": [
+                {
+                  "name": "005b51731182502547c5",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Zone"
+                        }
+                      },
+                      "Property": "NCR_Region"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "143d5abb31b941d2954b",
+                  "type": "Categorical",
+                  "expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Zone"
+                        }
+                      },
+                      "Property": "Pickup_Location"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "c2eccf066a2ed181b4e6",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Total Bookings"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "1dd118811d8c28ec27d7",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Failure Rate %"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "d82b3ea2562751016341",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "Avg VTAT (min)"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "fd06289bb3571e1bb8c0",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "SVG Status Pill"
+                    }
+                  },
+                  "howCreated": 0
+                },
+                {
+                  "name": "4b426314407c4c5077e9",
+                  "type": "Advanced",
+                  "expression": {
+                    "Measure": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "_Measures"
+                        }
+                      },
+                      "Property": "SVG Monthly Failure Sparkline"
+                    }
+                  },
+                  "howCreated": 0
+                }
+              ]
+            },
+            "singleVisual": {
+              "visualType": "pivotTable",
+              "objects": {},
+              "activeProjections": {
+                "Rows": [
+                  {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "Dim_Zone"
+                        }
+                      },
+                      "Property": "NCR_Region"
+                    }
+                  }
+                ]
+              },
+              "expansionStates": [
+                {
+                  "roles": [
+                    "Rows"
+                  ],
+                  "levels": [
+                    {
+                      "queryRefs": [
+                        "Dim_Zone.NCR_Region"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Dim_Zone"
+                              }
+                            },
+                            "Property": "NCR_Region"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    },
+                    {
+                      "queryRefs": [
+                        "Dim_Zone.Pickup_Location"
+                      ],
+                      "isCollapsed": true,
+                      "identityKeys": [
+                        {
+                          "Column": {
+                            "Expression": {
+                              "SourceRef": {
+                                "Entity": "Dim_Zone"
+                              }
+                            },
+                            "Property": "Pickup_Location"
+                          }
+                        }
+                      ],
+                      "isPinned": true
+                    }
+                  ],
+                  "root": {
+                    "identityValues": []
+                  }
+                }
+              ]
+            }
+          },
+          "ff384f37a30b8d2b125a": {
+            "singleVisual": {
+              "visualType": "actionButton",
+              "objects": {}
+            }
+          },
+          "hdr_exec_title": {
+            "singleVisual": {
+              "visualType": "textbox",
+              "objects": {}
+            }
+          },
+          "sb_dock_8420e2af": {
             "singleVisual": {
               "visualType": "actionButton",
               "objects": {}
@@ -658,7 +786,7 @@
               "expanded": {
                 "expr": {
                   "Literal": {
-                    "Value": "true"
+                    "Value": "false"
                   }
                 }
               }

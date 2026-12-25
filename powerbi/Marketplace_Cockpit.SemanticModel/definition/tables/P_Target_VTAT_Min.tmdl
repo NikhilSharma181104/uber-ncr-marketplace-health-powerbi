@@ -1,7 +1,7 @@
 table P_Target_VTAT_Min
 	lineageTag: 6e4821eb-ca21-4e2e-86f9-e2af41b0ebff
 
-	measure 'P_Target_VTAT_Min Value' = SELECTEDVALUE('P_Target_VTAT_Min'[P_Target_VTAT_Min], 8)
+	measure 'P_Target_VTAT_Min Value' = IF(ISFILTERED('P_Target_VTAT_Min'[P_Target_VTAT_Min]), MAX('P_Target_VTAT_Min'[P_Target_VTAT_Min]), 8)
 		lineageTag: 9101f43c-fe13-4695-8ad3-63cd3fa50bda
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}

@@ -9,6 +9,15 @@
         "page": "2.4.0"
       },
       "type": "SharedResources"
+    },
+    "customTheme": {
+      "name": "Uber_NCR_MC2_Editorial2457496859019398.json",
+      "reportVersionAtImport": {
+        "visual": "2.16.0",
+        "report": "3.5.0",
+        "page": "2.4.0"
+      },
+      "type": "RegisteredResources"
     }
   },
   "objects": {
@@ -48,6 +57,117 @@
           "name": "Fluent2-CY26SU12",
           "path": "BaseThemes/Fluent2-CY26SU12.json",
           "type": "BaseTheme"
+        }
+      ]
+    },
+    {
+      "name": "RegisteredResources",
+      "type": "RegisteredResources",
+      "items": [
+        {
+          "name": "exec-dark5917144590925829.svg",
+          "path": "exec-dark5917144590925829.svg",
+          "type": "Image"
+        },
+        {
+          "name": "exec-light015689539329316826.svg",
+          "path": "exec-light015689539329316826.svg",
+          "type": "Image"
+        },
+        {
+          "name": "exec-light38274217806952304.svg",
+          "path": "exec-light38274217806952304.svg",
+          "type": "Image"
+        },
+        {
+          "name": "exec-light3870335431193985.svg",
+          "path": "exec-light3870335431193985.svg",
+          "type": "Image"
+        },
+        {
+          "name": "exec-light4264292910635431.svg",
+          "path": "exec-light4264292910635431.svg",
+          "type": "Image"
+        },
+        {
+          "name": "exec-light4338158980981669.svg",
+          "path": "exec-light4338158980981669.svg",
+          "type": "Image"
+        },
+        {
+          "name": "forensics-dark1709954384602429.svg",
+          "path": "forensics-dark1709954384602429.svg",
+          "type": "Image"
+        },
+        {
+          "name": "forensics-light93310343887503.svg",
+          "path": "forensics-light93310343887503.svg",
+          "type": "Image"
+        },
+        {
+          "name": "geo-dark6045441701496996.svg",
+          "path": "geo-dark6045441701496996.svg",
+          "type": "Image"
+        },
+        {
+          "name": "geo-light992300919237384.svg",
+          "path": "geo-light992300919237384.svg",
+          "type": "Image"
+        },
+        {
+          "name": "heatmap_legend7093354286433067.svg",
+          "path": "heatmap_legend7093354286433067.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lab-dark5508051856160192.svg",
+          "path": "lab-dark5508051856160192.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lab-light411810119593511.svg",
+          "path": "lab-light411810119593511.svg",
+          "type": "Image"
+        },
+        {
+          "name": "lab-light8128491413706628.svg",
+          "path": "lab-light8128491413706628.svg",
+          "type": "Image"
+        },
+        {
+          "name": "map_health_legend11028551795751562.svg",
+          "path": "map_health_legend11028551795751562.svg",
+          "type": "Image"
+        },
+        {
+          "name": "reset-light08587015563435774.svg",
+          "path": "reset-light08587015563435774.svg",
+          "type": "Image"
+        },
+        {
+          "name": "spc-dark041888890249379473.svg",
+          "path": "spc-dark041888890249379473.svg",
+          "type": "Image"
+        },
+        {
+          "name": "spc-light3979582115964567.svg",
+          "path": "spc-light3979582115964567.svg",
+          "type": "Image"
+        },
+        {
+          "name": "Uber_NCR_MC2_Editorial2457496859019398.json",
+          "path": "Uber_NCR_MC2_Editorial2457496859019398.json",
+          "type": "CustomTheme"
+        },
+        {
+          "name": "uber06713280773338959.svg",
+          "path": "uber06713280773338959.svg",
+          "type": "Image"
+        },
+        {
+          "name": "uber1740712565283843.svg",
+          "path": "uber1740712565283843.svg",
+          "type": "Image"
         }
       ]
     }

@@ -6,17 +6,17 @@ table CG_Time_Intelligence
 
 		calculationItem Current = SELECTEDMEASURE()
 
-		calculationItem MTD = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATESMTD(Dim_Date[Date])))
+		calculationItem MTD = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATESMTD(Dim_Date[Date])))
 
-		calculationItem 'Prior Month' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)))
+		calculationItem 'Prior Month' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)))
 
-		calculationItem MoM = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), VAR _C = SELECTEDMEASURE() VAR _P = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)) RETURN IF(NOT(ISBLANK(_P)), _C - _P))
+		calculationItem MoM = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASURE(), VAR _C = SELECTEDMEASURE() VAR _P = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)) RETURN IF(NOT(ISBLANK(_P)), _C - _P))
 
-		calculationItem 'MoM %' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), VAR _C = SELECTEDMEASURE() VAR _P = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)) RETURN DIVIDE(_C - _P, _P))
+		calculationItem 'MoM %' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASURE(), VAR _C = SELECTEDMEASURE() VAR _P = CALCULATE(SELECTEDMEASURE(), DATEADD(Dim_Date[Date], -1, MONTH)) RETURN DIVIDE(_C - _P, _P))
 
-			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASUREFORMATSTRING(), "0.0%;-0.0%;0.0%")
+			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASUREFORMATSTRING(), "0.0%;-0.0%;0.0%")
 
-		calculationItem '7D Rolling Avg' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), AVERAGEX(DATESINPERIOD(Dim_Date[Date], MAX(Dim_Date[Date]), -7, DAY), SELECTEDMEASURE()))
+		calculationItem '7D Rolling Avg' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASURE(), AVERAGEX(DATESINPERIOD(Dim_Date[Date], MAX(Dim_Date[Date]), -7, DAY), SELECTEDMEASURE()))
 
 	column 'Time Calc'
 		dataType: string

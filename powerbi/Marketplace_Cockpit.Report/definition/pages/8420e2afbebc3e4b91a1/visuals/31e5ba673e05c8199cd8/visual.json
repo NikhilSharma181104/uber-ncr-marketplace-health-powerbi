@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "31e5ba673e05c8199cd8",
   "position": {
-    "x": 245,
-    "y": 710,
-    "z": 9000,
-    "height": 370,
-    "width": 1675,
-    "tabOrder": 9000
+    "x": 104.14797128637655,
+    "y": 496.60800942650275,
+    "z": 12000,
+    "height": 207,
+    "width": 1160,
+    "tabOrder": 12000
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -46,7 +46,8 @@
                 }
               },
               "queryRef": "_Measures.Completed GMV (INR)",
-              "nativeQueryRef": "Completed GMV (INR)"
+              "nativeQueryRef": "Completed GMV",
+              "displayName": "Completed GMV"
             },
             {
               "field": {
@@ -60,11 +61,108 @@
                 }
               },
               "queryRef": "_Measures.Settled GMV (Settlement Date)",
-              "nativeQueryRef": "Settled GMV (Settlement Date)"
+              "nativeQueryRef": "Settled GMV (T+1)",
+              "displayName": "Settled GMV (T+1)"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "legend": [
+        {
+          "properties": {
+            "position": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Top'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "valueAxis": [
+        {
+          "properties": {
+            "start": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Completed GMV vs Settled GMV (T+1)'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTitle": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "left": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "right": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "2D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }
