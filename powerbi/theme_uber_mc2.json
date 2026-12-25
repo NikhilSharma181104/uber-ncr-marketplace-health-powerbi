@@ -1,0 +1,233 @@
+{
+  "name": "Uber_NCR_MC2_Editorial",
+  "dataColors": [
+    "#121212",
+    "#64748B",
+    "#E11D48",
+    "#D97706",
+    "#059669",
+    "#8FE3C4",
+    "#3D3D3D",
+    "#9CA3AF"
+  ],
+  "background": "#EFEFED",
+  "foreground": "#14202A",
+  "tableAccent": "#121212",
+  "good": "#059669",
+  "neutral": "#D97706",
+  "bad": "#E11D48",
+  "maximum": "#E11D48",
+  "center": "#FDE68A",
+  "minimum": "#ECFDF5",
+  "textClasses": {
+    "title": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 13,
+      "color": "#14202A"
+    },
+    "callout": {
+      "fontFace": "Segoe UI Bold",
+      "fontSize": 20,
+      "color": "#121212"
+    },
+    "header": {
+      "fontFace": "Segoe UI Semibold",
+      "fontSize": 11,
+      "color": "#14202A"
+    },
+    "label": {
+      "fontFace": "Segoe UI",
+      "fontSize": 9.5,
+      "color": "#485159"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D2D2CD"
+              }
+            },
+            "radius": 12,
+            "width": 1
+          }
+        ],
+        "dropShadow": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 10,
+            "bottom": 10,
+            "left": 12,
+            "right": 12
+          }
+        ],
+        "title": [
+          {
+            "show": true,
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13,
+            "fontColor": {
+              "solid": {
+                "color": "#14202A"
+              }
+            }
+          }
+        ],
+        "categoryAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#485159"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI"
+          }
+        ],
+        "valueAxis": [
+          {
+            "labelColor": {
+              "solid": {
+                "color": "#485159"
+              }
+            },
+            "fontSize": 10,
+            "fontFamily": "Segoe UI",
+            "gridlineColor": {
+              "solid": {
+                "color": "#E2E2DE"
+              }
+            },
+            "gridlineStyle": "dashed"
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#EFEFED"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "outspace": [
+          {
+            "color": {
+              "solid": {
+                "color": "#E2E2DE"
+              }
+            },
+            "transparency": 0
+          }
+        ]
+      }
+    },
+    "slicer": {
+      "*": {
+        "background": [
+          {
+            "color": {
+              "solid": {
+                "color": "#FFFFFF"
+              }
+            },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": {
+              "solid": {
+                "color": "#D2D2CD"
+              }
+            },
+            "radius": 12,
+            "width": 1
+          }
+        ]
+      }
+    },
+    "map": {
+      "*": {
+        "mapStyles": [
+          {
+            "mapTheme": "grayscale"
+          }
+        ],
+        "mapControls": [
+          {
+            "autoZoom": true
+          }
+        ]
+      }
+    },
+    "textbox": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 0,
+            "bottom": 0,
+            "left": 2,
+            "right": 2
+          }
+        ]
+      }
+    },
+    "cardVisual": {
+      "*": {
+        "background": [
+          {
+            "show": false
+          }
+        ],
+        "border": [
+          {
+            "show": false
+          }
+        ],
+        "padding": [
+          {
+            "top": 2,
+            "bottom": 2,
+            "left": 2,
+            "right": 2
+          }
+        ]
+      }
+    }
+  }
+}

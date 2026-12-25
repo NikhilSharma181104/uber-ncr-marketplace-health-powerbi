@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "f0fb2dfee4ada0c49b85",
   "position": {
-    "x": 1080,
-    "y": 345,
-    "z": 8000,
-    "height": 365,
-    "width": 842.5,
-    "tabOrder": 8000
+    "x": 669.34123009659072,
+    "y": 270.53070590241708,
+    "z": 11000,
+    "height": 220,
+    "width": 595,
+    "tabOrder": 11000
   },
   "visual": {
     "visualType": "pivotTable",
@@ -27,8 +27,9 @@
                 }
               },
               "queryRef": "Dim_Zone.NCR_Region",
-              "nativeQueryRef": "NCR_Region",
-              "active": true
+              "nativeQueryRef": "Hub",
+              "active": true,
+              "displayName": "Hub"
             },
             {
               "field": {
@@ -43,7 +44,7 @@
               },
               "queryRef": "Dim_Zone.Pickup_Location",
               "nativeQueryRef": "Pickup_Location",
-              "active": true
+              "active": false
             }
           ]
         },
@@ -61,7 +62,8 @@
                 }
               },
               "queryRef": "_Measures.Total Bookings",
-              "nativeQueryRef": "Total Bookings"
+              "nativeQueryRef": "Bookings",
+              "displayName": "Bookings"
             },
             {
               "field": {
@@ -75,7 +77,8 @@
                 }
               },
               "queryRef": "_Measures.Failure Rate %",
-              "nativeQueryRef": "Failure Rate %"
+              "nativeQueryRef": "Failure %",
+              "displayName": "Failure %"
             },
             {
               "field": {
@@ -103,7 +106,8 @@
                 }
               },
               "queryRef": "_Measures.SVG Status Pill",
-              "nativeQueryRef": "SVG Status Pill"
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
             },
             {
               "field": {
@@ -117,7 +121,8 @@
                 }
               },
               "queryRef": "_Measures.SVG Monthly Failure Sparkline",
-              "nativeQueryRef": "SVG Monthly Failure Sparkline"
+              "nativeQueryRef": "Trend",
+              "displayName": "Trend"
             }
           ]
         }
@@ -168,20 +173,7 @@
             "isPinned": true
           }
         ],
-        "root": {
-          "children": [
-            {
-              "identityValues": [
-                {
-                  "Literal": {
-                    "Value": "'Gurgaon & South NCR'"
-                  }
-                }
-              ],
-              "isToggled": true
-            }
-          ]
-        }
+        "root": {}
       }
     ],
     "objects": {
@@ -191,14 +183,163 @@
             "imageHeight": {
               "expr": {
                 "Literal": {
-                  "Value": "26D"
+                  "Value": "20D"
                 }
               }
             },
             "imageWidth": {
               "expr": {
                 "Literal": {
-                  "Value": "100D"
+                  "Value": "72D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridVertical": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnWidth": [
+        {
+          "properties": {
+            "value": {
+              "expr": {
+                "Literal": {
+                  "Value": "165.36826419478177D"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Dim_Zone.NCR_Region"
+          }
+        }
+      ],
+      "columnHeaders": [
+        {
+          "properties": {
+            "autoExpand": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9.5D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "rowHeaders": [
+        {
+          "properties": {
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "autoExpand": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "9D"
+                }
+              }
+            },
+            "outlineStyle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "general": [
+        {
+          "properties": {
+            "layout": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Compact'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "subTotals": [
+        {
+          "properties": {
+            "columnSubtotals": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
                 }
               }
             }
@@ -221,6 +362,81 @@
               "expr": {
                 "Literal": {
                   "Value": "'707d6a2070aa9c00d028'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {}
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Regional & Hub Health Matrix'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#121212'"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'None'"
                 }
               }
             }

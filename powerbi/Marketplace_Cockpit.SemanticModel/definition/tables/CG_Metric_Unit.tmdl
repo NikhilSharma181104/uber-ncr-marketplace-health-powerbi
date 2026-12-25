@@ -6,13 +6,13 @@ table CG_Metric_Unit
 
 		calculationItem Actual = SELECTEDMEASURE()
 
-		calculationItem '% of Visible Total' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), DIVIDE(SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), ALLSELECTED(Dim_Zone), ALLSELECTED(Dim_Vehicle), ALLSELECTED(Dim_Time_Slot))))
+		calculationItem '% of Visible Total' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASURE(), DIVIDE(SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), ALLSELECTED(Dim_Zone), ALLSELECTED(Dim_Vehicle), ALLSELECTED(Dim_Time_Slot))))
 
-			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASUREFORMATSTRING(), "0.0%")
+			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASUREFORMATSTRING(), "0.0%")
 
-		calculationItem 'Index (NCR Avg = 100)' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASURE(), DIVIDE(SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), ALLSELECTED(Dim_Zone), ALLSELECTED(Dim_Vehicle))) * 100)
+		calculationItem 'Index (NCR Avg = 100)' = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASURE(), DIVIDE(SELECTEDMEASURE(), CALCULATE(SELECTEDMEASURE(), ALLSELECTED(Dim_Zone), ALLSELECTED(Dim_Vehicle))) * 100)
 
-			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict]), SELECTEDMEASUREFORMATSTRING(), "0.0")
+			formatStringDefinition = IF(ISSELECTEDMEASURE([SVG Status Pill], [SVG Monthly Failure Sparkline], [Argues Back Verdict], [SVG KPI Bookings MoM Pill], [SVG KPI Sparkline Completion], [SVG KPI Sparkline Failure], [SVG KPI Sparkline GMV], [SVG KPI Sparkline Lost GMV], [Geo Banner Text], [SVG Geo Banner]), SELECTEDMEASUREFORMATSTRING(), "0.0")
 
 	column 'Display Mode'
 		dataType: string

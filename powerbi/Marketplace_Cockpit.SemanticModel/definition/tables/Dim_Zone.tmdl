@@ -41,6 +41,13 @@ table Dim_Zone
 
 		annotation SummarizationSetBy = Automatic
 
+	column NCR_Full_Geo = Dim_Zone[Pickup_Location] & ", Delhi NCR, India"
+		lineageTag: 1bf0196c-5480-4f96-b98c-4d1869c87346
+		dataCategory: Place
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Dim_Zone = m
 		mode: import
 		source =

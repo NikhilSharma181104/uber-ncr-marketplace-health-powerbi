@@ -1,0 +1,148 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "name": "11f230a1d0b8b8d13169",
+  "position": {
+    "x": 104.28571428571429,
+    "y": 135.71428571428572,
+    "z": 0,
+    "height": 568,
+    "width": 1160,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "pythonVisual",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Dim_Date"
+                    }
+                  },
+                  "Property": "Date"
+                }
+              },
+              "queryRef": "Dim_Date.Date",
+              "nativeQueryRef": "Date"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Total Bookings"
+                }
+              },
+              "queryRef": "_Measures.Total Bookings",
+              "nativeQueryRef": "Total Bookings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Failed Bookings"
+                }
+              },
+              "queryRef": "_Measures.Failed Bookings",
+              "nativeQueryRef": "Failed Bookings"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "_Measures"
+                    }
+                  },
+                  "Property": "Avg VTAT (min)"
+                }
+              },
+              "queryRef": "_Measures.Avg VTAT (min)",
+              "nativeQueryRef": "Avg VTAT (min)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "Dim_Date"
+                  }
+                },
+                "Property": "Date"
+              }
+            },
+            "direction": "Ascending"
+          }
+        ],
+        "isDefaultSort": true
+      }
+    },
+    "objects": {
+      "script": [
+        {
+          "properties": {
+            "source": {
+              "expr": {
+                "Literal": {
+                  "Value": "'# powerbi/scripts/spc_control_chart.py\nimport numpy as np\nimport pandas as pd\nimport matplotlib.pyplot as plt\nimport matplotlib.dates as mdates\n\nif \"dataset\" not in globals():\n    raise RuntimeError(\"Run inside Power BI Python visual or supply `dataset` DataFrame.\")\n\ndf = dataset.copy()\ncol_map = {}\nfor c in df.columns:\n    cl = c.lower()\n    if \"date\" in cl:\n        col_map[c] = \"booking_date\"\n    elif \"fail\" in cl:\n        col_map[c] = \"failed_bookings\"\n    elif \"total\" in cl or \"count\" in cl:\n        col_map[c] = \"total_bookings\"\n    elif \"vtat\" in cl:\n        col_map[c] = \"avg_vtat\"\ndf = df.rename(columns=col_map)\n\ndf[\"booking_date\"] = pd.to_datetime(df[\"booking_date\"])\ndf = df.sort_values(\"booking_date\").dropna(subset=[\"booking_date\", \"total_bookings\", \"failed_bookings\"])\n\ndaily = (\n    df.groupby(\"booking_date\", as_index=False)\n      .agg(\n          total_bookings=(\"total_bookings\", \"sum\"),\n          failed_bookings=(\"failed_bookings\", \"sum\"),\n          avg_vtat=(\"avg_vtat\", \"mean\"),\n      )\n)\ndaily[\"p\"] = daily[\"failed_bookings\"] / daily[\"total_bookings\"].replace(0, np.nan)\n\np_bar = daily[\"failed_bookings\"].sum() / daily[\"total_bookings\"].sum()\nse_p = np.sqrt(p_bar * (1.0 - p_bar) / daily[\"total_bookings\"].clip(lower=1))\ndaily[\"p_ucl\"] = np.minimum(1.0, p_bar + 3.0 * se_p)\ndaily[\"p_lcl\"] = np.maximum(0.0, p_bar - 3.0 * se_p)\ndaily[\"p_breach\"] = (daily[\"p\"] > daily[\"p_ucl\"]) | (daily[\"p\"] < daily[\"p_lcl\"])\n\nvtat_mean = daily[\"avg_vtat\"].mean()\nvtat_std = daily[\"avg_vtat\"].std(ddof=1)\ndaily[\"vtat_ucl\"] = vtat_mean + 3.0 * vtat_std\ndaily[\"vtat_breach\"] = daily[\"avg_vtat\"] > daily[\"vtat_ucl\"]\n\nplt.rcParams.update({\"font.family\": \"Segoe UI\", \"axes.edgecolor\": \"#D2D2CD\", \"axes.linewidth\": 0.8})\nfig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11.4, 5.6), sharex=True, gridspec_kw={\"hspace\": 0.44})\nfig.patch.set_facecolor(\"#FFFFFF\")\n\nax1.plot(daily[\"booking_date\"], daily[\"p\"] * 100, color=\"#121212\", linewidth=1.15, label=\"Daily Failure Rate %\")\nax1.plot(daily[\"booking_date\"], daily[\"p_ucl\"] * 100, color=\"#E11D48\", linestyle=\"--\", linewidth=1.0, label=\"±3σ Limits\")\nax1.plot(daily[\"booking_date\"], daily[\"p_lcl\"] * 100, color=\"#E11D48\", linestyle=\"--\", linewidth=1.0)\nax1.axhline(p_bar * 100, color=\"#64748B\", linestyle=\":\", linewidth=1.1, label=f\"Mean ({p_bar*100:.1f}%)\")\nbp = daily[daily[\"p_breach\"]]\nif not bp.empty:\n    ax1.scatter(bp[\"booking_date\"], bp[\"p\"] * 100, color=\"#E11D48\", s=40, zorder=5, label=f\"3σ Breach ({len(bp)}d)\")\nax1.set_ylim(28, 49)\nax1.set_title(\"Daily Marketplace Failure Rate - SPC p-Chart (±3σ)\", loc=\"left\", pad=20, fontsize=11, fontweight=\"bold\", color=\"#14202A\")\nax1.set_ylabel(\"Failure %\", fontsize=9, color=\"#485159\")\nax1.grid(axis=\"y\", color=\"#EFEFED\", linewidth=0.8)\nax1.spines[[\"top\", \"right\"]].set_visible(False)\nax1.legend(loc=\"lower right\", bbox_to_anchor=(1.0, 1.02), frameon=False, fontsize=9.5, ncol=4)\n\nax2.plot(daily[\"booking_date\"], daily[\"avg_vtat\"], color=\"#059669\", linewidth=1.15, label=\"Daily Avg VTAT (min)\")\nax2.axhline(vtat_mean, color=\"#64748B\", linestyle=\":\", linewidth=1.1, label=f\"Mean ({vtat_mean:.2f}m)\")\nax2.axhline(daily[\"vtat_ucl\"].iloc[0], color=\"#D97706\", linestyle=\"--\", linewidth=1.0, label=f\"+3σ ({daily[''vtat_ucl''].iloc[0]:.2f}m)\")\nbv = daily[daily[\"vtat_breach\"]]\nif not bv.empty:\n    ax2.scatter(bv[\"booking_date\"], bv[\"avg_vtat\"], color=\"#D97706\", s=40, zorder=5, label=f\"VTAT Spike ({len(bv)}d)\")\nax2.set_ylim(7.85, 9.25)\nax2.set_title(\"Daily Pickup Wait Time - Avg VTAT (±3σ Monitor)\", loc=\"left\", pad=20, fontsize=11, fontweight=\"bold\", color=\"#14202A\")\nax2.set_ylabel(\"Avg VTAT (min)\", fontsize=9, color=\"#485159\")\nax2.xaxis.set_major_formatter(mdates.DateFormatter(\"%b ''%y\"))\nax2.grid(axis=\"y\", color=\"#EFEFED\", linewidth=0.8)\nax2.spines[[\"top\", \"right\"]].set_visible(False)\nax2.legend(loc=\"lower right\", bbox_to_anchor=(1.0, 1.02), frameon=False, fontsize=9.5, ncol=4)\n\nfig.subplots_adjust(left=0.06, right=0.98, top=0.90, bottom=0.09)\nplt.show()'"
+                }
+              }
+            },
+            "provider": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Python'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

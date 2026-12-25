@@ -2,12 +2,12 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "6d39185768e83c530100",
   "position": {
-    "x": 0,
-    "y": 123.33333333333334,
-    "z": 1000,
-    "height": 53.333333333333336,
-    "width": 1920,
-    "tabOrder": 1000
+    "x": 950.94658201979939,
+    "y": 98.799644885173961,
+    "z": 2000,
+    "height": 35.677649541868377,
+    "width": 312.86554213638419,
+    "tabOrder": 2000
   },
   "visual": {
     "visualType": "textbox",
@@ -19,15 +19,44 @@
               {
                 "textRuns": [
                   {
-                    "value": "Owner: Marketplace Promise & Pricing Team",
+                    "value": "Owner: Promise & Pricing | H1 p < 0.001   ",
                     "textStyle": {
-                      "fontSize": "24pt"
+                      "fontWeight": "bold",
+                      "fontSize": "11pt"
                     }
                   }
                 ],
-                "horizontalTextAlignment": "center"
+                "horizontalTextAlignment": "right"
               }
             ]
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "stylePreset": [
+        {
+          "properties": {
+            "name": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Info'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "padding": [
+        {
+          "properties": {
+            "top": {
+              "expr": {
+                "Literal": {
+                  "Value": "5D"
+                }
+              }
+            }
           }
         }
       ]

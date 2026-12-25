@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
   "name": "34ec2b0071408a0da00c",
   "position": {
-    "x": 0,
-    "y": 40,
+    "x": 24,
+    "y": 68,
     "z": 1000,
-    "height": 1040,
-    "width": 1117.5,
+    "height": 632,
+    "width": 1232,
     "tabOrder": 1000
   },
   "visual": {
@@ -27,7 +27,8 @@
                 }
               },
               "queryRef": "Fact_Bookings.Booking_ID",
-              "nativeQueryRef": "Booking_ID"
+              "nativeQueryRef": "Booking ID",
+              "displayName": "Booking ID"
             },
             {
               "field": {
@@ -41,7 +42,8 @@
                 }
               },
               "queryRef": "Fact_Bookings.Booking_Date",
-              "nativeQueryRef": "Booking_Date"
+              "nativeQueryRef": "Date",
+              "displayName": "Date"
             },
             {
               "field": {
@@ -55,7 +57,8 @@
                 }
               },
               "queryRef": "Fact_Bookings.Booking_Time",
-              "nativeQueryRef": "Booking_Time"
+              "nativeQueryRef": "Time",
+              "displayName": "Time"
             },
             {
               "field": {
@@ -69,7 +72,8 @@
                 }
               },
               "queryRef": "Fact_Bookings.Booking_Status",
-              "nativeQueryRef": "Booking_Status"
+              "nativeQueryRef": "Status",
+              "displayName": "Status"
             },
             {
               "field": {
@@ -83,7 +87,8 @@
                 }
               },
               "queryRef": "Fact_Bookings.Vehicle_Type",
-              "nativeQueryRef": "Vehicle_Type"
+              "nativeQueryRef": "Vehicle",
+              "displayName": "Vehicle"
             },
             {
               "field": {
@@ -97,7 +102,8 @@
                 }
               },
               "queryRef": "Fact_Bookings.Avg_VTAT",
-              "nativeQueryRef": "Avg_VTAT"
+              "nativeQueryRef": "VTAT (m)",
+              "displayName": "VTAT (m)"
             },
             {
               "field": {
@@ -111,7 +117,8 @@
                 }
               },
               "queryRef": "Fact_Bookings.Booking_Value_INR",
-              "nativeQueryRef": "Booking_Value_INR"
+              "nativeQueryRef": "Fare (₹)",
+              "displayName": "Fare (₹)"
             },
             {
               "field": {
@@ -125,11 +132,170 @@
                 }
               },
               "queryRef": "Fact_Bookings.Failure_Reason",
-              "nativeQueryRef": "Failure_Reason"
+              "nativeQueryRef": "Failure Reason",
+              "displayName": "Failure Reason"
             }
           ]
         }
       }
+    },
+    "objects": {
+      "columnHeaders": [
+        {
+          "properties": {
+            "columnAdjustment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'growToFit'"
+                }
+              }
+            },
+            "bold": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "fontSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            },
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "grid": [
+        {
+          "properties": {
+            "gridHorizontal": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "gridHorizontalColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#E5E7EB'"
+                    }
+                  }
+                }
+              }
+            },
+            "gridHorizontalWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "rowPadding": {
+              "expr": {
+                "Literal": {
+                  "Value": "4D"
+                }
+              }
+            },
+            "textSize": {
+              "expr": {
+                "Literal": {
+                  "Value": "10D"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "columnFormatting": [
+        {
+          "properties": {
+            "alignment": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Left'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Fact_Bookings.Booking_ID"
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "actionButtonSection": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "visualHeader": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Pickup Zone Ride-Level Audit Log'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "spacing": [
+        {
+          "properties": {
+            "spaceAbovePlotArea": {
+              "expr": {
+                "Literal": {
+                  "Value": "6D"
+                }
+              }
+            },
+            "spaceAboveSubtitle": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            }
+          }
+        }
+      ]
     },
     "drillFilterOtherVisuals": true
   }

@@ -58,6 +58,34 @@ table Dim_Vehicle
 
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
+	column Vehicle_Icon_SVG =
+			
+			VAR _Path =
+			    SWITCH(
+			        Dim_Vehicle[Vehicle_Type],
+			        "Auto",
+			            "<path d='M5 17h14v-5l-2-5H8L5 12v5zm2-5l1.5-3.5h6.5L17 12H7z' fill='none' stroke='%23121212' stroke-width='1.7' stroke-linejoin='round'/><circle cx='7.5' cy='18.5' r='2' fill='%23121212'/><circle cx='17' cy='18.5' r='2' fill='%23121212'/>",
+			        "Bike",
+			            "<circle cx='6.5' cy='17.5' r='3' fill='none' stroke='%23121212' stroke-width='1.7'/><circle cx='18.5' cy='17.5' r='3' fill='none' stroke='%23121212' stroke-width='1.7'/><path d='M6.5 17.5L10 11h4l2 6.5M14 11l1.5-3h2.5' fill='none' stroke='%23121212' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/>",
+			        "eBike",
+			            "<circle cx='6.5' cy='17.5' r='3' fill='none' stroke='%23121212' stroke-width='1.7'/><circle cx='18.5' cy='17.5' r='3' fill='none' stroke='%23121212' stroke-width='1.7'/><path d='M6.5 17.5L11 11h4l3.5 6.5M12 7l-1.5 3h2.5l-1 3' fill='none' stroke='%23121212' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/>",
+			        "Go Mini",
+			            "<path d='M4 16v-3l2.5-4.5h9L19 13v3H4z' fill='none' stroke='%23121212' stroke-width='1.7' stroke-linejoin='round'/><circle cx='7.5' cy='17.5' r='2' fill='%23121212'/><circle cx='16.5' cy='17.5' r='2' fill='%23121212'/>",
+			        "Go Sedan",
+			            "<path d='M3 16v-3l3-4.5h9.5l3.5 4.5 2 .7V16H3z' fill='none' stroke='%23121212' stroke-width='1.7' stroke-linejoin='round'/><circle cx='7.5' cy='17.5' r='2' fill='%23121212'/><circle cx='17.5' cy='17.5' r='2' fill='%23121212'/>",
+			        "Premier Sedan",
+			            "<path d='M2.5 16v-3l3.5-5h10l3.5 5 2 .8V16h-19zM8.5 8v4M14 8v4' fill='none' stroke='%23121212' stroke-width='1.7' stroke-linejoin='round'/><circle cx='7.5' cy='17.5' r='2' fill='%23121212'/><circle cx='17.5' cy='17.5' r='2' fill='%23121212'/>",
+			        /* Default: Uber XL (SUV silhouette) */
+			            "<path d='M3 16v-4l2-5h11.5l3 5 1.5 1v3H3zM9.5 7v5M14.5 7v5' fill='none' stroke='%23121212' stroke-width='1.7' stroke-linejoin='round'/><circle cx='7.5' cy='17.5' r='2' fill='%23121212'/><circle cx='17.5' cy='17.5' r='2' fill='%23121212'/>"
+			    )
+			RETURN
+			    "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'>" & _Path & "</svg>"
+		lineageTag: 3084f035-4ffd-44ae-8caa-83dc26120cc8
+		dataCategory: ImageUrl
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
 	partition Dim_Vehicle = m
 		mode: import
 		source =

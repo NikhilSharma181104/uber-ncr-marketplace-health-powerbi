@@ -122,3 +122,21 @@
 - **Grain / Filters:** Customer grain via `Dim_Customer_Cohort` built with `Table.Buffer(Sorted)` + `Table.Group`.
 - **Where Computed:** `_Measures[Repeat Customer Rate %]` & `sql/02_kpi_reconciliation.sql` Query #5.
 - **Caveats:** Uniform `0.81%` across completed (`0.811%`) and failed (`0.810%`) initial outcomes reflects synthetic `Customer ID` sampling rather than longitudinal churn.
+
+---
+
+### Metric: `Trips Started`
+- **Plain-English Meaning:** Assigned rides where the driver reached pickup and began the trip (non-null `Avg_CTAT`).
+- **Formula:** `CALCULATE([Total Bookings], KEEPFILTERS(NOT(ISBLANK(Fact_Bookings[Avg_CTAT]))))`
+- **Numerator / Count:** `102,000` (`68.0%` of `150,000` total attempts; `93,000 Completed` + `9,000 Incomplete`)
+- **Denominator:** N/A (funnel stage count)
+- **Grain / Filters:** Ride grain (`Fact_Bookings`), bridging `Assigned Bookings` (`139,500`) and `Completed Bookings` (`93,000`) on Page 4 (`Geo`) Conversion Funnel.
+- **Where Computed:** `_Measures[Trips Started]`
+- **Caveats:** Preserves conditional `NULL` semantics (`Avg_CTAT` is `NULL` on pre-start cancellations and `No Driver Found`).
+
+---
+
+### Metric: `_SVG Visuals` & `Geo Banner Text` *(Visual Presentation Measures)*
+- **Measures:** `SVG Status Pill`, `SVG Monthly Failure Sparkline`, `SVG KPI Bookings MoM Pill`, `SVG KPI Sparkline Completion`, `SVG KPI Sparkline Failure`, `SVG KPI Sparkline GMV`, `SVG KPI Sparkline Lost GMV`, `Geo Banner Text`, `SVG Geo Banner`
+- **Plain-English Meaning:** Offline `data:image/svg+xml;utf8,` UI measures (`Data category = Image URL`) rendering borderless SLA status pills, KPI area sparklines with end-dots, live MoM `%` badge (excluding `202501` settlement padding), and multi-color Geo guardrail banners.
+- **Guardrails:** All Calculation Group items (`CG_Time_Intelligence`, `CG_Metric_Unit`) should guard these SVG/text measures inside `ISSELECTEDMEASURE(...)` so `MoM %` and `% of Visible Total` never alter XML strings.
