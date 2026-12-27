@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
+  "position": {
+    "x": 63,
+    "y": 10,
+    "z": 3000,
+    "height": 103,
+    "width": 261,
+    "tabOrder": 3000
+  },
+  "objects": {
+    "general": [
+      {
+        "properties": {
+          "paragraphs": [
+            {
+              "textRuns": [
+                {
+                  "value": "Daily Anomaly Monitor - SPC (±3σ)",
+                  "textStyle": {
+                    "fontWeight": "bold",
+                    "fontSize": "14pt"
+                  }
+                }
+              ]
+            },
+            {
+              "textRuns": [
+                {
+                  "value": "Statistical Process Control for Failure Rate & Pickup Wait Time",
+                  "textStyle": {
+                    "fontSize": "8pt"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

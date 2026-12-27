@@ -1,0 +1,73 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.11.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 289,
+    "z": 3000,
+    "height": 270,
+    "width": 324,
+    "tabOrder": 3000
+  },
+  "objects": {
+    "tree": [],
+    "categoryLabels": [
+      {
+        "properties": {
+          "categoryLabelFontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "8D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "dataLabels": [
+      {
+        "properties": {
+          "dataLabelFontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "8D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "dataBars": [
+      {
+        "properties": {
+          "dataBarWidthPercent": {
+            "expr": {
+              "Literal": {
+                "Value": "80L"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "levelHeader": []
+  },
+  "visualContainerObjects": {
+    "title": [
+      {
+        "properties": {
+          "fontSize": {
+            "expr": {
+              "Literal": {
+                "Value": "10D"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "visualHeader": [],
+    "padding": [],
+    "subTitle": [],
+    "spacing": []
+  }
+}

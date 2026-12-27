@@ -27,5 +27,8 @@ ref table CG_Metric_Unit
 ref table FP_Breakdown_Dim
 ref table P_Target_VTAT_Min
 
+ref role RLS_Zone_Manager
+ref role RLS_VP_All_Regions
+
 ref cultureInfo en-US
 

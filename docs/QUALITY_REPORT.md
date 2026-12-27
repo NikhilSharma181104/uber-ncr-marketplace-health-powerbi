@@ -93,3 +93,13 @@
 | Cohort Customers (`Completed` / `Other-Failed` / `Supply-Failed`) | `92,264` / `19,337` / `37,187` (`148,788`) | `92,264` / `19,337` / `37,187` (`1,48,788`, `0.8%`) | `0` |
 | Evening Peak Supply Failure Rate % (`17:00–21:00`) | `24.93%` | `24.93%` | `0.00` |
 | Customer Cancel % (Excl `No Driver Found` & `Incomplete`) | `8.05%` | `8.05%` | `0.00` |
+
+---
+
+## 8. Dynamic RLS 3-Persona Reconciliation (`View as` vs. PostgreSQL)
+| Persona Email | Role | NCR Region | Postgres Bookings | Power BI Bookings | Postgres GMV (INR) | Power BI GMV (INR) | Diff |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| `gurgaon_lead@uber-ncr.demo` | `RLS_Zone_Manager` | Gurgaon & South NCR | `45,211` | `45,211` (`45K`) | `₹14,177,215.00` | `₹14M` | `0.00` |
+| `noida_lead@uber-ncr.demo` | `RLS_Zone_Manager` | Noida & East NCR | `22,780` | `22,780` (`23K`) | `₹7,209,395.00` | `₹7M` | `0.00` |
+| `delhi_lead@uber-ncr.demo` | `RLS_Zone_Manager` | North & Central Delhi | `82,009` | `82,009` (`82K`) | `₹25,873,964.00` | `₹26M` | `0.00` |
+| `vp_ops@uber-ncr.demo` | `RLS_VP_All_Regions` | All NCR (Sum Check) | `150,000` | `150,000` (`150K`) | `₹47,260,574.00` | `₹47M` | `0.00` |

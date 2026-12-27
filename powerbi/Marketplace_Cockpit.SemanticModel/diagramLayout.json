@@ -81,10 +81,11 @@
           "nodeIndex": "Dim_Zone",
           "nodeLineageTag": "5699b2ca-8979-46b7-900f-6684eb3d5f53",
           "size": {
-            "height": 176,
+            "height": 104,
             "width": 234
           },
-          "zIndex": 7
+          "zIndex": 7,
+          "expandedHeight": 176
         },
         {
           "location": {

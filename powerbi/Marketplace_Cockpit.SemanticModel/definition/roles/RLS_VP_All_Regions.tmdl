@@ -1,0 +1,5 @@
+role RLS_VP_All_Regions
+	modelPermission: read
+
+	annotation PBI_Id = 3b0ef36b118f4d608863c1cd3e7efae9
+

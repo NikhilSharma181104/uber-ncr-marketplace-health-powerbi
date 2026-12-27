@@ -163,6 +163,13 @@
                   "Value": "'count'"
                 }
               }
+            },
+            "numericTargetSelectedKind": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
             }
           }
         }

@@ -11,7 +11,7 @@
       "type": "SharedResources"
     },
     "customTheme": {
-      "name": "Uber_NCR_MC2_Editorial2457496859019398.json",
+      "name": "Uber_NCR_MC2_Editorial8873785535385433.json",
       "reportVersionAtImport": {
         "visual": "2.16.0",
         "report": "3.5.0",
@@ -155,8 +155,8 @@
           "type": "Image"
         },
         {
-          "name": "Uber_NCR_MC2_Editorial2457496859019398.json",
-          "path": "Uber_NCR_MC2_Editorial2457496859019398.json",
+          "name": "Uber_NCR_MC2_Editorial8873785535385433.json",
+          "path": "Uber_NCR_MC2_Editorial8873785535385433.json",
           "type": "CustomTheme"
         },
         {

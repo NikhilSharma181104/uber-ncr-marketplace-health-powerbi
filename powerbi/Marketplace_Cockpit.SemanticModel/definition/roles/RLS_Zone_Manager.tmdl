@@ -1,0 +1,7 @@
+role RLS_Zone_Manager
+	modelPermission: read
+
+	tablePermission Dim_Zone = LOWER([Manager_Email]) = LOWER(USERPRINCIPALNAME())
+
+	annotation PBI_Id = fbbea7c5c4a744efb536f71f7415c20e
+

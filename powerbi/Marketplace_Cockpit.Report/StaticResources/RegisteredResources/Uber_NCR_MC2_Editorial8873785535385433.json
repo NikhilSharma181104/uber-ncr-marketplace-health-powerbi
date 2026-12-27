@@ -813,6 +813,128 @@
             "paddingIndividual": false
           }
         ]
+      },
+      "mobile_card": {
+        "spacing": [
+          {
+            "$id": "default",
+            "verticalSpacing": 0
+          }
+        ],
+        "cardImage": [
+          {
+            "$id": "default",
+            "imageDataFit": "Stretch"
+          }
+        ],
+        "layout": [
+          {
+            "alignment": "middle"
+          }
+        ],
+        "padding": [
+          {
+            "$id": "default",
+            "topMargin": 30,
+            "rightMargin": 16
+          }
+        ],
+        "value": [
+          {
+            "$id": "default",
+            "fontSize": 15
+          }
+        ],
+        "label": [
+          {
+            "$id": "default",
+            "fontSize": 9
+          }
+        ]
+      },
+      "mobile-bar": {
+        "label": [
+          {
+            "$id": "default",
+            "show": false
+          }
+        ],
+        "value": [
+          {
+            "$id": "default",
+            "fontSize": 8,
+            "textWrap": true,
+            "horizontalAlignment": "left",
+            "bold": false,
+            "fontFamily": "'Segoe UI Semibold', wf_segoe-ui_semibold, helvetica, arial, sans-serif"
+          }
+        ],
+        "fillCustom": [
+          {
+            "$id": "default",
+            "transparency": 0,
+            "fillColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "ThemeDataColor": {
+                      "ColorId": 0,
+                      "Percent": 0
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "image": [
+          {
+            "$id": "default",
+            "padding": 0,
+            "imageAreaSize": 10,
+            "fit": "Normal",
+            "imageEffects": false,
+            "rectangleRoundedCurve": 0
+          }
+        ],
+        "layout": [
+          {
+            "alignment": "middle"
+          }
+        ],
+        "cardCalloutArea": [
+          {
+            "$id": "default",
+            "paddingIndividual": true,
+            "paddingLeft": 4,
+            "paddingBottom": 4
+          }
+        ],
+        "padding": [
+          {
+            "$id": "default",
+            "topMargin": 0,
+            "bottomMargin": 0,
+            "rightMargin": 0
+          },
+          {
+            "left": 2,
+            "top": 0,
+            "bottom": 0
+          }
+        ],
+        "divider": [
+          {
+            "$id": "default",
+            "show": true
+          }
+        ],
+        "trendVisualLibrary": [
+          {
+            "show": false,
+            "paddingUniform": 0
+          }
+        ]
       }
     },
     "pivotTable": {
@@ -866,6 +988,66 @@
           {
             "spaceAboveSubtitle": 0,
             "spaceAbovePlotArea": 10
+          }
+        ]
+      },
+      "uber_mat": {
+        "grid": [
+          {
+            "imageHeight": 20,
+            "imageWidth": 72,
+            "textSize": 9,
+            "gridHorizontal": true,
+            "gridHorizontalColor": {
+              "solid": {
+                "color": "#E5E7EB"
+              }
+            },
+            "gridVertical": false,
+            "rowPadding": 5
+          }
+        ],
+        "columnHeaders": [
+          {
+            "bold": true,
+            "columnAdjustment": "growToFit",
+            "fontSize": 9.5
+          }
+        ],
+        "rowHeaders": [
+          {
+            "bold": true,
+            "fontSize": 9
+          }
+        ],
+        "general": [
+          {
+            "layout": "Compact"
+          }
+        ],
+        "subTotals": [
+          {
+            "columnSubtotals": true
+          }
+        ],
+        "title": [
+          {
+            "bold": true,
+            "fontColor": {
+              "solid": {
+                "color": "#121212"
+              }
+            }
+          }
+        ],
+        "visualHeader": [
+          {
+            "show": false
+          }
+        ],
+        "actionButtonSection": [
+          {
+            "show": false
           }
         ]
       }
