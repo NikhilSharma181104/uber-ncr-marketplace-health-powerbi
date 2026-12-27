@@ -7,39 +7,5 @@
     "height": 540,
     "width": 324,
     "tabOrder": 4000
-  },
-  "visualContainerObjects": {
-    "title": [],
-    "visualHeader": [],
-    "border": [],
-    "spacing": [],
-    "padding": [
-      {
-        "properties": {
-          "left": {
-            "expr": {
-              "Literal": {
-                "Value": "0D"
-              }
-            }
-          },
-          "top": {
-            "expr": {
-              "Literal": {
-                "Value": "0D"
-              }
-            }
-          },
-          "right": {
-            "expr": {
-              "Literal": {
-                "Value": "0D"
-              }
-            }
-          }
-        }
-      }
-    ],
-    "background": []
   }
 }

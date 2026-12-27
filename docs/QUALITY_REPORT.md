@@ -5,11 +5,16 @@
 
 ---
 
-## 1. Automated Data Contract (`pytest -v`)
+## 1. Automated Data Contract & TMDL Governance (`pytest -v`)
 - **Command:** `.\.venv\Scripts\pytest -v`
-- **Status:** **`2 passed`** in `1.60s`
+- **Status:** **`7 passed`** in `1.58s`
   - `tests/test_data_quality.py::test_supporting_governance_files_exist_and_valid` — `PASSED`
   - `tests/test_data_quality.py::test_raw_csv_contract_if_present` — `PASSED`
+  - `tests/test_tmdl_lint.py::test_semantic_model_tmdl_exists` — `PASSED`
+  - `tests/test_tmdl_lint.py::test_no_auto_date_time_bloat` — `PASSED`
+  - `tests/test_tmdl_lint.py::test_dim_date_is_marked_date_table` — `PASSED`
+  - `tests/test_tmdl_lint.py::test_measures_quality_and_no_filter_fact_antipattern` — `PASSED`
+  - `tests/test_tmdl_lint.py::test_paginated_rdl_exists` — `PASSED`
 
 ---
 

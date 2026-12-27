@@ -50,5 +50,5 @@
 ## 3. Audit Decisions Summary
 
 1. **Completed & Measured:** Reduced `Fact_Bookings[Booking_Timestamp]` (`1,49,532 -> 8,717`) and `Fact_Bookings[Booking_Time]` (`62,910 -> 96` 15-min buckets) while preserving exact Incremental Refresh day boundaries (`RangeStart` / `RangeEnd`) and `Zone Drillthrough` display.
-2. **Kept Intentionally (`Exec` `Card (new)` Tiles):** Did **not** merge the 4 secondary `Card (new)` visuals into one container because the Day 3.1 Monochrome Editorial layout uses distinct per-card SVG sparklines and borders, and every card already executes in `13–20 ms` DAX (`327–376 ms` total).
+2. **Kept Intentionally (`Exec` `Card (new)` Tiles):** Did **not** merge the 4 secondary `Card (new)` visuals into one container because the Monochrome Editorial (`MC2`) layout uses distinct per-card SVG sparklines and borders, and every card already executes in `13–20 ms` DAX (`327–376 ms` total).
 3. **Verified Clean (`0` Actions Needed):** `0` `LocalDateTable_*` tables (`Auto date/time = OFF`), `0` `FILTER(Fact_Bookings, ...)` anti-patterns, `0` `[Median VTAT]` calls inside matrices, and `0` `CallbackDataID` scans.

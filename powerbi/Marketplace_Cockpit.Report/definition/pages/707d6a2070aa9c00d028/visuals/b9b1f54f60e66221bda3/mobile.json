@@ -7,23 +7,5 @@
     "height": 231,
     "width": 324,
     "tabOrder": 1000
-  },
-  "visualContainerObjects": {
-    "title": [
-      {
-        "properties": {
-          "fontSize": {
-            "expr": {
-              "Literal": {
-                "Value": "10D"
-              }
-            }
-          }
-        }
-      }
-    ],
-    "subTitle": [],
-    "spacing": [],
-    "padding": []
   }
 }

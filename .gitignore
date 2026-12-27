@@ -8,6 +8,8 @@ __pycache__/
 *.log
 .pytest_cache/
 _T2_Private_Study_Notes/
+logs/AI_LOG.md
+logs/MISTAKES.md
 
 # AI / IDE local folders
 .gemini/

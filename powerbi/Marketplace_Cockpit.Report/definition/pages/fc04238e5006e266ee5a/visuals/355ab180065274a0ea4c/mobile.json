@@ -7,35 +7,5 @@
     "height": 346,
     "width": 324,
     "tabOrder": 0
-  },
-  "visualContainerObjects": {
-    "visualTooltip": [],
-    "title": [
-      {
-        "properties": {
-          "fontSize": {
-            "expr": {
-              "Literal": {
-                "Value": "10D"
-              }
-            }
-          }
-        }
-      }
-    ],
-    "subTitle": [
-      {
-        "properties": {
-          "fontSize": {
-            "expr": {
-              "Literal": {
-                "Value": "8D"
-              }
-            }
-          }
-        }
-      }
-    ],
-    "visualHeader": []
   }
 }

@@ -7,49 +7,5 @@
     "height": 45,
     "width": 45,
     "tabOrder": 12000
-  },
-  "objects": {
-    "shape": [],
-    "fill": [],
-    "icon": [
-      {
-        "properties": {
-          "iconSize": {
-            "expr": {
-              "Literal": {
-                "Value": "16D"
-              }
-            }
-          }
-        },
-        "selector": {
-          "id": "default"
-        }
-      }
-    ],
-    "text": [
-      {
-        "properties": {
-          "fontFamily": {
-            "expr": {
-              "Literal": {
-                "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
-              }
-            }
-          },
-          "fontSize": {
-            "expr": {
-              "Literal": {
-                "Value": "8D"
-              }
-            }
-          }
-        },
-        "selector": {
-          "id": "default"
-        }
-      }
-    ],
-    "outline": []
   }
 }

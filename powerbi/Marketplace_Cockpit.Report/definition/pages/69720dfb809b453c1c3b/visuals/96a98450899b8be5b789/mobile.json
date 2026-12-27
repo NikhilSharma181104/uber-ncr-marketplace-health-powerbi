@@ -7,33 +7,5 @@
     "height": 60,
     "width": 158,
     "tabOrder": 10000
-  },
-  "objects": {
-    "shape": [],
-    "fill": [],
-    "icon": [],
-    "text": [
-      {
-        "properties": {
-          "fontFamily": {
-            "expr": {
-              "Literal": {
-                "Value": "'''Segoe UI Semibold'', wf_segoe-ui_semibold, helvetica, arial, sans-serif'"
-              }
-            }
-          },
-          "fontSize": {
-            "expr": {
-              "Literal": {
-                "Value": "11D"
-              }
-            }
-          }
-        },
-        "selector": {
-          "id": "default"
-        }
-      }
-    ]
   }
 }

@@ -7,40 +7,5 @@
     "height": 42,
     "width": 324,
     "tabOrder": 1000
-  },
-  "objects": {
-    "image": [
-      {
-        "properties": {
-          "show": {
-            "expr": {
-              "Literal": {
-                "Value": "false"
-              }
-            }
-          }
-        },
-        "selector": {
-          "id": "default"
-        }
-      }
-    ],
-    "smallMultiplesHeader": [],
-    "padding": []
-  },
-  "visualContainerObjects": {
-    "stylePreset": [
-      {
-        "properties": {
-          "name": {
-            "expr": {
-              "Literal": {
-                "Value": "'mobile-bar'"
-              }
-            }
-          }
-        }
-      }
-    ]
   }
 }

@@ -6,27 +6,5 @@
     "z": 23001,
     "height": 20,
     "width": 324
-  },
-  "objects": {
-    "general": [
-      {
-        "properties": {
-          "paragraphs": [
-            {
-              "textRuns": [
-                {
-                  "value": "Owner: VP Marketplace Ops",
-                  "textStyle": {
-                    "fontWeight": "bold",
-                    "fontSize": "8pt"
-                  }
-                }
-              ],
-              "horizontalTextAlignment": "center"
-            }
-          ]
-        }
-      }
-    ]
   }
 }

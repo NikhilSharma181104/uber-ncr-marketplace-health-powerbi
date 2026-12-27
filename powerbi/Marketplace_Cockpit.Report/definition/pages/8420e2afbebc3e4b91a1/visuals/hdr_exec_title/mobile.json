@@ -7,36 +7,5 @@
     "height": 48,
     "width": 262,
     "tabOrder": 1000
-  },
-  "objects": {
-    "general": [
-      {
-        "properties": {
-          "paragraphs": [
-            {
-              "textRuns": [
-                {
-                  "value": "NCR Marketplace Health",
-                  "textStyle": {
-                    "fontWeight": "bold",
-                    "fontSize": "14pt"
-                  }
-                }
-              ]
-            },
-            {
-              "textRuns": [
-                {
-                  "value": "2024 Operations · 150,000 Booking Attempts",
-                  "textStyle": {
-                    "fontSize": "8pt"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      }
-    ]
   }
 }

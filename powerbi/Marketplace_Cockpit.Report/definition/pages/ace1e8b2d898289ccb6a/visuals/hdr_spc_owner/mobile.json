@@ -6,27 +6,5 @@
     "z": 12001,
     "height": 24,
     "width": 324
-  },
-  "objects": {
-    "general": [
-      {
-        "properties": {
-          "paragraphs": [
-            {
-              "textRuns": [
-                {
-                  "value": "Owner: Ops Excellence · ±3σ Binomial   ",
-                  "textStyle": {
-                    "fontWeight": "bold",
-                    "fontSize": "8pt"
-                  }
-                }
-              ],
-              "horizontalTextAlignment": "center"
-            }
-          ]
-        }
-      }
-    ]
   }
 }

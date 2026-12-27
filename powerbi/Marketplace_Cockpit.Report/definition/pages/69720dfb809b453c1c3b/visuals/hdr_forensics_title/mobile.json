@@ -7,36 +7,5 @@
     "height": 58,
     "width": 262,
     "tabOrder": 1000
-  },
-  "objects": {
-    "general": [
-      {
-        "properties": {
-          "paragraphs": [
-            {
-              "textRuns": [
-                {
-                  "value": "Cancellation Forensics & Cohort Retention",
-                  "textStyle": {
-                    "fontWeight": "bold",
-                    "fontSize": "12pt"
-                  }
-                }
-              ]
-            },
-            {
-              "textRuns": [
-                {
-                  "value": "Root-Cause Attribution & Repeat-Rider Behavior",
-                  "textStyle": {
-                    "fontSize": "8pt"
-                  }
-                }
-              ]
-            }
-          ]
-        }
-      }
-    ]
   }
 }
